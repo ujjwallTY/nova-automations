@@ -191,7 +191,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <li>Live in 7 days · cancel the care plan anytime</li>
         <li>Founding guarantee: if the assistant doesn't handle your first 50 enquiries correctly, we refund the setup fee</li>
       </ul>
-      <a class="btn btn-green" href="mailto:tyagiujjawal06@gmail.com?subject=Free%20demo%20for%20my%20institute&body=Hi%2C%20I%20run%20a%20coaching%20institute%20and%20want%20a%20free%2015-minute%20demo%20of%20the%20AI%20admissions%20assistant.">Book My Free Demo</a>
+      <a class="btn btn-green" href="https://wa.me/919871579084?text=Namaste%20%F0%9F%99%8F%20Main%20ek%20coaching%20institute%20chalata%20hoon.%20Mujhe%20AI%20admissions%20assistant%20ka%20free%2015-minute%20demo%20chahiye." target="_blank" rel="noopener">💬 Book My Free Demo on WhatsApp</a>
+      <p class="sub" style="margin-top:10px;font-size:.85rem">Prefer email? <a href="mailto:tyagiujjawal06@gmail.com?subject=Free%20demo%20for%20my%20institute">tyagiujjawal06@gmail.com</a></p>
     </div>
     <div class="price-card">
       <h3>Complete Automation</h3>
@@ -204,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <li>Parent broadcast messages (holidays, PTMs, test schedules)</li>
         <li>Priority support & quarterly bot retraining</li>
       </ul>
-      <a class="btn btn-ghost" href="mailto:tyagiujjawal06@gmail.com?subject=Complete%20Automation%20enquiry">Talk to Us</a>
+      <a class="btn btn-ghost" href="https://wa.me/919871579084?text=Namaste%20%F0%9F%99%8F%20Mujhe%20Complete%20Automation%20ke%20baare%20me%20jaankari%20chahiye." target="_blank" rel="noopener">💬 Talk to Us on WhatsApp</a>
     </div>
   </div>
   <p class="sub" style="margin-top:18px;font-size:.86rem">WhatsApp message charges by Meta are billed at actuals (utility messages ≈ ₹0.12 each in India) — typically ₹300–₹1,500/month for a single institute. No hidden fees.</p>
@@ -224,7 +225,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <div class="cta-box">
     <h2>See it answering for <i>your</i> institute</h2>
     <p class="sub" style="margin-bottom:22px">Book a free 15-minute demo. We’ll show the assistant answering with your real fees and batches — no commitment, no sales pressure.</p>
-    <a class="btn btn-green" href="mailto:tyagiujjawal06@gmail.com?subject=Free%20demo%20for%20my%20institute&body=Hi%2C%20I%20run%20a%20coaching%20institute%20and%20want%20a%20free%2015-minute%20demo.">Book My Free 15-Minute Demo</a>
+    <a class="btn btn-green" href="https://wa.me/919871579084?text=Namaste%20%F0%9F%99%8F%20Main%20ek%20coaching%20institute%20chalata%20hoon.%20Mujhe%20AI%20admissions%20assistant%20ka%20free%2015-minute%20demo%20chahiye." target="_blank" rel="noopener">💬 Book My Free 15-Minute Demo on WhatsApp</a>
+    <p class="sub" style="margin-top:12px;font-size:.85rem">Prefer email? <a href="mailto:tyagiujjawal06@gmail.com?subject=Free%20demo%20for%20my%20institute">tyagiujjawal06@gmail.com</a></p>
   </div>
 </section>
 
@@ -263,7 +265,7 @@ function handle(raw){
   }
   const m=msg.toLowerCase();
   if(m.includes('demo')||m.includes('book')||m.includes('trial')){flow='name';botSay("Wonderful! The first demo class is completely free. 🎓\n\nMay I know your name?");return;}
-  if(m.includes('hi')||m.includes('hello')||m.includes('namaste')||m.includes('hey')){botSay("Hello! 👋 Welcome to BrightFuture Coaching. I can help with fees, batch timings, results, or book your free demo class. What would you like to know?");return;}
+  if(/\b(hi|hello|namaste|hey)\b/.test(m)){botSay("Hello! 👋 Welcome to BrightFuture Coaching. I can help with fees, batch timings, results, or book your free demo class. What would you like to know?");return;}
   if(m.includes('thank')){botSay("You're most welcome! 😊 Anything else — fees, timings, or shall I book your free demo class?");return;}
   const ans=matchKB(msg);
   if(ans){botSay(ans);return;}
