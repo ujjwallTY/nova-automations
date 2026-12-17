@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <script>
 const chatEl=document.getElementById('chat'),chipsEl=document.getElementById('chips'),inputEl=document.getElementById('input');
 const KB={
-  fees:{k:['fee','fees','price','cost','charge','kitna','paisa'],a:"Here is our fee structure for 2026–27:\n\n• Class 9–10: ₹18,000/year (all subjects)\n• Class 11–12 Science: ₹32,000/year\n• JEE/NEET foundation: ₹45,000/year\n\nFees can be paid in 3 easy instalments. Would you like to book a free demo class first? 😊"},
+  fees:{k:['fee','fees','price','cost','charge','kitna','paisa'],a:"Here is our fee structure for 2026–27:\n\n• Class 6–8: ₹12,000/year (all subjects)\n• Class 9–10: ₹18,000/year (all subjects)\n• Class 11–12 Science: ₹32,000/year\n• JEE/NEET foundation: ₹45,000/year\n\nFees can be paid in 3 easy instalments. Would you like to book a free demo class first? 😊"},
   batches:{k:['batch','timing','time','schedule','class time','kab'],a:"Our batch timings:\n\n• Morning batch: 7:00–9:00 AM\n• Evening batch: 4:00–8:00 PM\n• Weekend special (JEE/NEET): Sat–Sun 9 AM–1 PM\n\nWhich class are you looking for? I can book a free demo in that batch."},
   results:{k:['result','topper','marks','rank','selection'],a:"Our recent results 🏆\n\n• 14 students scored 95%+ in Class 10 boards\n• 9 selections in JEE Advanced\n• 11 selections in NEET (Govt. colleges)\n\nWant to experience a class yourself? The first demo class is free."},
   location:{k:['where','location','address','kaha','centre','center'],a:"We are at:\n📍 2nd Floor, Shree Plaza, MG Road (near City Mall)\n\nEasy to reach by metro & bus. Shall I book your free demo class so you can visit us?"},
@@ -252,6 +252,15 @@ function botSay(text,chips){typing(()=>{addMsg(text,'bot');setChips(chips||defau
 const defaultChips=['💰 Fees','📅 Book free demo class','🕐 Batch timings','🏆 Results'];
 function setChips(list){chipsEl.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>handle(c.replace(/^[^\w]+/,''));chipsEl.appendChild(b);});}
 function matchKB(msg){const m=msg.toLowerCase();for(const key in KB){if(KB[key].k.some(k=>m.includes(k)))return KB[key].a;}return null;}
+function classAnswer(m){
+  if(/\b(jee|neet|iit|medical)\b/.test(m))return "For JEE/NEET, our foundation + crash course is the right pick 🎯\n\n• Fee: ₹45,000/year (3 easy instalments)\n• Weekend special batch: Sat–Sun 9 AM–1 PM\n• 9 JEE Advanced + 11 NEET selections last year\n\nShall I book your free demo class in the weekend batch?";
+  const cm=m.match(/class\s*(6|7|8|9|10|11|12)\b|\b(6|7|8|9|10|11|12)(th|vi)\b/);
+  const cn=cm?parseInt(cm[1]||cm[2]):null;
+  if(cn===9||cn===10)return "For Class "+cn+", our board-focused batch is best 📚\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹18,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n• 14 students scored 95%+ in Class 10 boards last year\n\nShall I book a free demo class for Class "+cn+"?";
+  if(cn===11||cn===12)return "For Class "+cn+" Science, we run dedicated PCM/PCB batches 🔬\n\n• Subjects: Physics, Chemistry, Maths, Biology\n• Fee: ₹32,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
+  if(cn===6||cn===7||cn===8)return "For Class "+cn+", our foundation batch builds strong basics 🌱\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹12,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
+  return null;
+}
 function handle(raw){
   const msg=(raw||'').trim();if(!msg)return;
   addMsg(msg,'me');inputEl.value='';
@@ -267,6 +276,8 @@ function handle(raw){
   if(m.includes('demo')||m.includes('book')||m.includes('trial')){flow='name';botSay("Wonderful! The first demo class is completely free. 🎓\n\nMay I know your name?");return;}
   if(/\b(hi|hello|namaste|hey)\b/.test(m)){botSay("Hello! 👋 Welcome to BrightFuture Coaching. I can help with fees, batch timings, results, or book your free demo class. What would you like to know?");return;}
   if(m.includes('thank')){botSay("You're most welcome! 😊 Anything else — fees, timings, or shall I book your free demo class?");return;}
+  const ca=classAnswer(m);
+  if(ca){botSay(ca);return;}
   const ans=matchKB(msg);
   if(ans){botSay(ans);return;}
   botSay("That's a great question — let me connect you with our counsellor for the exact details. 🙋\n\nMeanwhile, I can instantly help with fees, batch timings, results, or book your free demo class. What would you like?");
