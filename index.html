@@ -17,12 +17,12 @@ html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));color:var(--ink);line-height:1.55}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,251,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(17,18,13,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(216,207,188,.25)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.2px}
-.logo-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--smoky),var(--olive));color:var(--floral);display:grid;place-items:center;font-size:18px}
-.nav-links{display:flex;gap:22px;font-size:.95rem;color:var(--muted)}
-.nav-links a:hover{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.2px;color:#FFFBF4}
+.logo-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#D8CFBC,#565449);color:#11120D;display:grid;place-items:center;font-size:18px}
+.nav-links{display:flex;gap:22px;font-size:.95rem;color:#D8CFBC}
+.nav-links a:hover{color:#FFFBF4}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:.15s}
 .btn-green{background:var(--smoky);color:var(--floral)}
 .btn-green:hover{background:var(--olive);filter:none}
@@ -139,12 +139,11 @@ body{overflow-x:hidden}
     <nav class="nav-links">
       <a href="#services">Services</a><a href="#demo">Live Demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-green" href="#demo">Try the Demo</a>
+    <a class="btn btn-green" href="#demo" style="background:#D8CFBC;color:#11120D">Try the Demo</a>
   </div>
 </header>
 
 <div class="wrap hero">
-  <span class="bolt b1" aria-hidden="true">⚡</span><span class="bolt b2" aria-hidden="true">⚡</span><span class="bolt b3" aria-hidden="true">⚡</span>
   <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS</span>
   <h1>Your admissions desk, answering on WhatsApp <span class="hl">24×7</span> — even at 11 PM</h1>
   <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
