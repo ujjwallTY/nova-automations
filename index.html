@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nova Automations — AI Admissions Assistant for Coaching Institutes</title>
-<meta name="description" content="Nova Automations builds AI WhatsApp assistants for coaching institutes: instant enquiry replies, demo-class bookings, fee reminders and lead follow-ups — 24×7.">
+<title>Nova Automations — AI WhatsApp Assistant for Institutes, Salons & Gyms</title>
+<meta name="description" content="Nova Automations builds AI WhatsApp assistants for coaching institutes, salons and gyms: instant enquiry replies, bookings, reminders and lead follow-ups — 24×7.">
 <style>
 :root{
   --bg:#0b1020; --bg2:#111830; --card:#161f3d; --card2:#1b2749;
@@ -64,6 +64,9 @@ h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center;margin-bottom:10px}
 .composer{display:flex;gap:8px;padding:10px;background:#1f2c34}
 .composer input{flex:1;background:#2a3942;border:none;color:#e9edef;border-radius:999px;padding:11px 16px;font-size:16px;outline:none}
 .send{background:var(--accent);border:none;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer;color:#06280f}
+.niche-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 22px}
+.niche-tab{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--border,#d8dee9);background:transparent;cursor:pointer;color:inherit}
+.niche-tab.active{background:#25d366;border-color:#25d366;color:#fff}
 .demo-note{font-size:.83rem;color:var(--muted);text-align:center;margin-top:10px}
 /* Workflow */
 .flow{display:flex;flex-direction:column;gap:0}
@@ -86,9 +89,48 @@ h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center;margin-bottom:10px}
 .faq p{color:var(--muted);margin-top:8px;font-size:.93rem}
 .cta-box{background:linear-gradient(135deg,rgba(79,124,255,.18),rgba(37,211,102,.14));border:1px solid var(--line);border-radius:22px;padding:36px 24px;text-align:center}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.86rem;text-align:center}
+
+/* ===== Creative energy layer (Super-Saiyan inspired: golden aura + lightning) ===== */
+body{overflow-x:hidden}
+.aura{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1100px 600px at 50% -10%,rgba(79,124,255,.20),transparent 60%),radial-gradient(900px 500px at 85% 30%,rgba(37,211,102,.12),transparent 60%),radial-gradient(800px 500px at 10% 70%,rgba(255,201,77,.10),transparent 60%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.orb1{width:420px;height:420px;background:#2b4bd8;top:-120px;left:-80px}
+.orb2{width:340px;height:340px;background:#0f9d58;top:30%;right:-120px;animation-delay:-6s}
+.orb3{width:300px;height:300px;background:#b8860b;bottom:-100px;left:30%;animation-delay:-11s;opacity:.35}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+.hero{position:relative}
+.hero::before{content:'';position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(640px,90vw);height:300px;background:radial-gradient(closest-side,rgba(255,201,77,.22),rgba(255,201,77,.05) 55%,transparent 72%);filter:blur(6px);animation:auraPulse 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes auraPulse{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.bolt{position:absolute;color:#ffd94d;opacity:.85;filter:drop-shadow(0 0 6px rgba(255,217,77,.8));animation:flicker 2.6s linear infinite;pointer-events:none}
+.bolt.b1{left:6%;top:70px;font-size:26px}
+.bolt.b2{right:8%;top:120px;font-size:20px;animation-delay:-1.3s}
+.bolt.b3{right:16%;top:36px;font-size:16px;animation-delay:-.6s}
+@keyframes flicker{0%,100%{opacity:.15}8%{opacity:1}16%{opacity:.3}24%{opacity:.95}40%{opacity:.2}55%{opacity:.8}70%{opacity:.25}}
+.hero h1 .hl{background:linear-gradient(90deg,#25d366,#ffd94d,#25d366);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 3.5s linear infinite}
+@keyframes shineText{to{background-position:200% 0}}
+.eyebrow{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.btn{position:relative;overflow:hidden}
+.btn-green::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%{left:-80%}55%,100%{left:130%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.25)}
+.card,.price-card,.stat,.faq details{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover,.price-card:hover,.stat:hover{transform:translateY(-5px);border-color:rgba(255,201,77,.45);box-shadow:0 16px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,201,77,.15)}
+.card .ic{display:inline-block;animation:floaty 5s ease-in-out infinite}
+.phone{animation:phoneGlow 3.6s ease-in-out infinite}
+@keyframes phoneGlow{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 rgba(255,201,77,0)}50%{box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 34px rgba(255,201,77,.22)}}
+.niche-tab{transition:all .2s ease}
+.niche-tab:hover{transform:translateY(-2px);border-color:#ffd94d}
+.niche-tab.active{box-shadow:0 0 18px rgba(37,211,102,.45)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.logo-badge{animation:auraPulse2 3s ease-in-out infinite}
+@keyframes auraPulse2{0%,100%{box-shadow:0 0 0 rgba(255,201,77,0)}50%{box-shadow:0 0 16px rgba(255,201,77,.55)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="aura" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <header>
   <div class="wrap nav">
     <div class="logo"><div class="logo-badge">⚡</div> Nova Automations</div>
@@ -102,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <div class="wrap hero">
   <span class="eyebrow">FOR COACHING INSTITUTES & CLASSES</span>
   <h1>Your admissions desk, answering on WhatsApp <span class="hl">24×7</span> — even at 11 PM</h1>
-  <p class="lead">Most enquiries come after class hours, and most institutes reply the next morning — by then the student has joined somewhere else. Nova Automations builds an AI assistant that answers fees, batches and demo-class questions instantly, books demo classes, and follows up every lead automatically.</p>
+  <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
   <div class="hero-cta">
     <a class="btn btn-green" href="#demo">💬 Chat with the Demo Bot</a>
     <a class="btn btn-ghost" href="#pricing">See Pilot Pricing</a>
@@ -137,18 +179,23 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     <div class="card"><div class="ic">🛠️</div><h3>3. We build it (days 3–5)</h3><p>We train the assistant on your information, connect your WhatsApp number, set up demo-class booking, follow-ups and your live lead sheet. You don’t touch any software.</p></div>
     <div class="card"><div class="ic">✅</div><h3>4. You test, we go live (day 6–7)</h3><p>You chat with your assistant like a student would and approve its answers. On day 7 it goes live for real enquiries, and the balance (₹1,250) is due. Your only job after that: talk to the warm leads it brings you.</p></div>
   </div>
-  <p class="sub" style="margin-top:22px"><b style="color:var(--ink)">All we need from you:</b> your fee chart & batch timings · a WhatsApp number for the assistant (we’ll guide you) · 45 minutes total across two calls. That’s it.</p>
+  <p class="sub" style="margin-top:22px"><b style="color:var(--ink)">All we need from you:</b> your price list & timings · a WhatsApp number for the assistant (we’ll guide you) · 45 minutes total across two calls. That’s it.</p>
 </section>
 
 <section id="demo" class="wrap">
   <h2>Try it live — this is a working demo</h2>
-  <p class="sub">This demo bot is trained for a sample institute, “BrightFuture Coaching”. Ask it about fees, book a demo class, or type your own question. Your institute’s bot would know <i>your</i> fees, batches and results.</p>
+  <p class="sub">Pick your business type below — the assistant changes instantly. Each demo is trained for a sample business; yours would know <i>your</i> prices, timings and services. Ask a question, book, or type your own.</p>
+  <div class="niche-tabs" role="tablist" aria-label="Choose a demo">
+    <button type="button" class="niche-tab active" id="tab-coaching" onclick="setNiche('coaching')">🎓 Coaching Institute</button>
+    <button type="button" class="niche-tab" id="tab-salon" onclick="setNiche('salon')">💇 Salon &amp; Spa</button>
+    <button type="button" class="niche-tab" id="tab-gym" onclick="setNiche('gym')">🏋️ Gym &amp; Fitness</button>
+  </div>
   <div class="demo-grid">
     <div>
       <div class="phone">
         <div class="phone-head">
-          <div class="avatar">B</div>
-          <div><b>BrightFuture Coaching</b><small>online · replies instantly</small></div>
+          <div class="avatar" id="bizAvatar">B</div>
+          <div><b id="bizName">BrightFuture Coaching</b><small>online · replies instantly</small></div>
         </div>
         <div class="chat" id="chat"></div>
         <div class="chips" id="chips"></div>
@@ -160,13 +207,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <p class="demo-note">Demo only — no real data is collected or sent anywhere.</p>
     </div>
     <div>
-      <h3 style="margin-bottom:16px">What happens after a student messages you</h3>
+      <h3 style="margin-bottom:16px" id="flowTitle">What happens after a student messages you</h3>
       <div class="flow">
-        <div class="step"><div class="dot">💬</div><div><span class="when">SECOND 0</span><h4>Student asks: “Class 10 fees?”</h4><p>The bot replies instantly with your exact fee structure and offers a free demo class.</p></div></div>
-        <div class="step"><div class="dot">📅</div><div><span class="when">MINUTE 2</span><h4>Demo class booked in chat</h4><p>Name, class and phone collected conversationally. Student gets a confirmation with date, time and address.</p></div></div>
-        <div class="step"><div class="dot">📊</div><div><span class="when">INSTANT</span><h4>Lead saved to your sheet</h4><p>Your counsellor sees the new lead with full context — no manual entry, no lost enquiries.</p></div></div>
-        <div class="step"><div class="dot">🔁</div><div><span class="when">DAY 1 · 3 · 7</span><h4>Gentle follow-ups</h4><p>“Hi Aarav, your demo class is tomorrow at 5 PM 😊” — reminders that lift demo attendance and admissions.</p></div></div>
-        <div class="step"><div class="dot">🧾</div><div><span class="when">EVERY MONTH</span><h4>Fee reminders to parents</h4><p>Polite due-date reminders with payment link. Collections improve without a single awkward call.</p></div></div>
+        <div class="step"><div class="dot">💬</div><div><span class="when">SECOND 0</span><h4 id="step1h">Student asks: “Class 10 fees?”</h4><p id="step1p">The bot replies instantly with your exact fee structure and offers a free demo class.</p></div></div>
+        <div class="step"><div class="dot">📅</div><div><span class="when">MINUTE 2</span><h4 id="step2h">Demo class booked in chat</h4><p id="step2p">Name, class and phone collected conversationally. Student gets a confirmation with date, time and address.</p></div></div>
+        <div class="step"><div class="dot">📊</div><div><span class="when">INSTANT</span><h4 id="step3h">Lead saved to your sheet</h4><p id="step3p">Your counsellor sees the new lead with full context — no manual entry, no lost enquiries.</p></div></div>
+        <div class="step"><div class="dot">🔁</div><div><span class="when">DAY 1 · 3 · 7</span><h4 id="step4h">Gentle follow-ups</h4><p id="step4p">“Hi Aarav, your demo class is tomorrow at 5 PM 😊” — reminders that lift demo attendance and admissions.</p></div></div>
+        <div class="step"><div class="dot">🧾</div><div><span class="when">EVERY MONTH</span><h4 id="step5h">Fee reminders to parents</h4><p id="step5p">Polite due-date reminders with payment link. Collections improve without a single awkward call.</p></div></div>
       </div>
     </div>
   </div>
@@ -241,73 +288,184 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 
 <script>
 const chatEl=document.getElementById('chat'),chipsEl=document.getElementById('chips'),inputEl=document.getElementById('input');
-const KB={
-  fees:{k:['fee','fees','price','cost','charge','kitna','kitni','kitne','paisa'],a:"Here is our fee structure for 2026–27:\n\n• Class 6–8: ₹12,000/year (all subjects)\n• Class 9–10: ₹18,000/year (all subjects)\n• Class 11–12 Science: ₹32,000/year\n• JEE/NEET foundation: ₹45,000/year\n\nFees can be paid in 3 easy instalments. Would you like to book a free demo class first? 😊"},
-  batches:{k:['batch','timing','time','schedule','class time','kab'],a:"Our batch timings:\n\n• Morning batch: 7:00–9:00 AM\n• Evening batch: 4:00–8:00 PM\n• Weekend special (JEE/NEET): Sat–Sun 9 AM–1 PM\n\nWhich class are you looking for? I can book a free demo in that batch."},
-  results:{k:['result','topper','marks','rank','selection'],a:"Our recent results 🏆\n\n• 14 students scored 95%+ in Class 10 boards\n• 9 selections in JEE Advanced\n• 11 selections in NEET (Govt. colleges)\n\nWant to experience a class yourself? The first demo class is free."},
-  location:{k:['where','location','address','kaha','centre','center'],a:"We are at:\n📍 2nd Floor, Shree Plaza, MG Road (near City Mall)\n\nEasy to reach by metro & bus. Shall I book your free demo class so you can visit us?"},
-  subjects:{k:['subject','course','padhai','stream'],a:"We offer:\n\n• Classes 6–10: Maths, Science, English, SST\n• Classes 11–12: Physics, Chemistry, Maths, Biology\n• JEE & NEET foundation + crash courses\n\nWhich class/course are you interested in?"},
-  teachers:{k:['teacher','faculty','sir','maam','mam'],a:"Our faculty includes IIT & AIIMS alumni with 8–15 years of teaching experience, and every batch is capped at 30 students so teachers know every child by name.\n\nThe best way to judge is a free demo class — shall I book one?"},
-  discount:{k:['discount','offer','scholarship','concession'],a:"We offer merit scholarships up to 50% based on a short scholarship test, plus a sibling discount of 10%.\n\nBook a free demo class and our counsellor will explain the scholarship test in detail. 😊"},
-  instalment:{k:['instalment','installment','kist','emi','part me','monthly payment'],a:"Fees can be paid in 3 easy instalments — no extra charge for paying in parts 😊\n\n• JEE/NEET: ₹45,000/year in 3 instalments\n• Class 11–12 Science: ₹32,000/year\n• Class 9–10: ₹18,000/year\n\nShall I book your free demo class first?"},
-  online:{k:['online','ghar se','recorded','live class','distance'],a:"Online batches hum nahi chalate — saare batches centre par offline hote hain, taaki teachers doubts face-to-face solve kar sakein 🎓 Demo class bhi centre par hi hoti hai — aap khud aakar experience kar sakte hain.\n\nShall I book your free demo class?"},
-  hostel:{k:['hostel','pg','rehne','accommodation','room'],a:"Hostel ki exact details humare counsellor confirm karenge — centre ke paas student PG/hostel options available hain 🏠\n\nMeanwhile, shall I book your free demo class so you can visit the centre?"}
+const NICHES={
+coaching:{
+  name:'BrightFuture Coaching',avatar:'B',
+  greet:"Namaste! 🙏 Welcome to BrightFuture Coaching.\n\nI'm the institute's AI assistant — I reply instantly, 24×7. Ask me about fees, batches or results, or book a free demo class. 👇",
+  hello:"Hello! 👋 Welcome to BrightFuture Coaching. I can help with fees, batch timings, results, or book your free demo class. What would you like to know?",
+  thanks:"You're most welcome! 😊 Anything else — fees, timings, or shall I book your free demo class?",
+  fallback:"That's a great question — let me connect you with our counsellor for the exact details. 🙋\n\nMeanwhile, I can instantly help with fees, batch timings, results, or book your free demo class. What would you like?",
+  chips:['💰 Fees','📅 Book free demo class','🕐 Batch timings','🏆 Results'],
+  bookStart:"Wonderful! The first demo class is completely free. 🎓\n\nMay I know your name?",
+  cancel:"No problem at all 😊 Jab bhi ready ho, 'demo book' likh dijiye — demo class bilkul free hai. Fees, timings ya results kabhi bhi puchh sakte hain.",
+  decline:"No problem at all 😊 Koi pressure nahi — fees, batch timings ya results kabhi bhi puchh sakte hain, aur demo class hamesha free hai.",
+  field2Label:'class',field2Ask:"Which class are you in (or applying for)?",field2Chips:['Class 10','Class 12','JEE','NEET'],
+  field2Reask:"Aur demo ke liye — which class are you in (or applying for)?",
+  phoneAsk:"Please share your mobile number so we can confirm the demo class on WhatsApp. (Number nahi dena hai to 'skip' likh dijiye.)",
+  phoneSkip:"No problem — number share karna zaroori nahi hai 😊 Demo class free hai; jab ready ho to 'demo book' likh dijiye, hum yahi se book kar denge. Fees ya timings kabhi bhi puchh sakte hain.",
+  confirm:function(L){const d=new Date(Date.now()+864e5).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});return "✅ Demo class booked!\n\nName: "+L.name+"\nClass: "+L.field2+"\nDate: "+d+", 5:00 PM\nVenue: BrightFuture Coaching, MG Road\n\nWe've sent the details to +91 "+L.phone+". Please reach 10 minutes early. See you there! 🎓\n\n(In a real deployment, this lead would now appear instantly in the institute's lead sheet.)";},
+  flowTitle:'What happens after a student messages you',
+  steps:[['Student asks: “Class 10 fees?”','The bot replies instantly with your exact fee structure and offers a free demo class.'],['Demo class booked in chat','Name, class and phone collected conversationally. Student gets a confirmation with date, time and address.'],['Lead saved to your sheet','Your counsellor sees the new lead with full context — no manual entry, no lost enquiries.'],['Gentle follow-ups','“Hi Aarav, your demo class is tomorrow at 5 PM 😊” — reminders that lift demo attendance and admissions.'],['Fee reminders to parents','Polite due-date reminders with payment link. Collections improve without a single awkward call.']],
+  kb:{
+    fees:{k:['fee','fees','price','cost','charge','kitna','kitni','kitne','paisa'],a:"Here is our fee structure for 2026–27:\n\n• Class 6–8: ₹12,000/year (all subjects)\n• Class 9–10: ₹18,000/year (all subjects)\n• Class 11–12 Science: ₹32,000/year\n• JEE/NEET foundation: ₹45,000/year\n\nFees can be paid in 3 easy instalments. Would you like to book a free demo class first? 😊"},
+    batches:{k:['batch','timing','time','schedule','class time','kab'],a:"Our batch timings:\n\n• Morning batch: 7:00–9:00 AM\n• Evening batch: 4:00–8:00 PM\n• Weekend special (JEE/NEET): Sat–Sun 9 AM–1 PM\n\nWhich class are you looking for? I can book a free demo in that batch."},
+    results:{k:['result','topper','marks','rank','selection'],a:"Our recent results 🏆\n\n• 14 students scored 95%+ in Class 10 boards\n• 9 selections in JEE Advanced\n• 11 selections in NEET (Govt. colleges)\n\nWant to experience a class yourself? The first demo class is free."},
+    location:{k:['where','location','address','kaha','centre','center'],a:"We are at:\n📍 2nd Floor, Shree Plaza, MG Road (near City Mall)\n\nEasy to reach by metro & bus. Shall I book your free demo class so you can visit us?"},
+    subjects:{k:['subject','course','padhai','stream'],a:"We offer:\n\n• Classes 6–10: Maths, Science, English, SST\n• Classes 11–12: Physics, Chemistry, Maths, Biology\n• JEE & NEET foundation + crash courses\n\nWhich class/course are you interested in?"},
+    teachers:{k:['teacher','faculty','sir','maam','mam'],a:"Our faculty includes IIT & AIIMS alumni with 8–15 years of teaching experience, and every batch is capped at 30 students so teachers know every child by name.\n\nThe best way to judge is a free demo class — shall I book one?"},
+    discount:{k:['discount','offer','scholarship','concession'],a:"We offer merit scholarships up to 50% based on a short scholarship test, plus a sibling discount of 10%.\n\nBook a free demo class and our counsellor will explain the scholarship test in detail. 😊"},
+    instalment:{k:['instalment','installment','kist','emi','part me','monthly payment'],a:"Fees can be paid in 3 easy instalments — no extra charge for paying in parts 😊\n\n• JEE/NEET: ₹45,000/year in 3 instalments\n• Class 11–12 Science: ₹32,000/year\n• Class 9–10: ₹18,000/year\n\nShall I book your free demo class first?"},
+    online:{k:['online','ghar se','recorded','live class','distance'],a:"Online batches hum nahi chalate — saare batches centre par offline hote hain, taaki teachers doubts face-to-face solve kar sakein 🎓 Demo class bhi centre par hi hoti hai — aap khud aakar experience kar sakte hain.\n\nShall I book your free demo class?"},
+    hostel:{k:['hostel','pg','rehne','accommodation','room'],a:"Hostel ki exact details humare counsellor confirm karenge — centre ke paas student PG/hostel options available hain 🏠\n\nMeanwhile, shall I book your free demo class so you can visit the centre?"}
+  },
+  special:function(m){
+    if(/dropper|repeater/.test(m))return "Yes, we run a dedicated dropper (repeaters') batch for JEE/NEET 🎯\n\n• Fee: ₹45,000/year (3 easy instalments)\n• Dropper batch: Morning 7–9 AM, separate from Class 11–12\n• 9 JEE Advanced + 11 NEET selections last year\n\nShall I book your free demo class in the dropper batch?";
+    if(/\b(jee|neet|iit|medical)\b/.test(m))return "For JEE/NEET, our foundation + crash course is the right pick 🎯\n\n• Fee: ₹45,000/year (3 easy instalments)\n• Weekend special batch: Sat–Sun 9 AM–1 PM\n• 9 JEE Advanced + 11 NEET selections last year\n\nShall I book your free demo class in the weekend batch?";
+    const cm=m.match(/class\s*(6|7|8|9|10|11|12)\b|\b(6|7|8|9|10|11|12)(th|vi)\b/);
+    const cn=cm?parseInt(cm[1]||cm[2]):null;
+    if(cn===9||cn===10)return "For Class "+cn+", our board-focused batch is best 📚\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹18,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n• 14 students scored 95%+ in Class 10 boards last year\n\nShall I book a free demo class for Class "+cn+"?";
+    if(cn===11||cn===12)return "For Class "+cn+" Science, we run dedicated PCM/PCB batches 🔬\n\n• Subjects: Physics, Chemistry, Maths, Biology\n• Fee: ₹32,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
+    if(cn===6||cn===7||cn===8)return "For Class "+cn+", our foundation batch builds strong basics 🌱\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹12,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
+    return null;
+  },
+  isQ:/fee|kitna|kitni|kitne|kab|timing|batch|result|address|kaha|discount|scholarship|hostel|online|dropper|instalment|installment|kist|teacher|faculty|subject|course/
+},
+salon:{
+  name:'Glow Studio Salon & Spa',avatar:'G',
+  greet:"Namaste! 🙏 Welcome to Glow Studio Salon & Spa.\n\nI'm the studio's AI assistant — I reply instantly, 24×7. Ask me about services, prices or offers, or book your appointment. 👇",
+  hello:"Hello! 👋 Welcome to Glow Studio. I can help with service prices, bridal packages, timings, or book your appointment. What would you like?",
+  thanks:"You're most welcome! 😊 Anything else — prices, offers, or shall I book your appointment?",
+  fallback:"Great question — let me connect you with our front desk for the exact details. 💁\n\nMeanwhile, I can instantly help with service prices, bridal packages, timings, or book your appointment. What would you like?",
+  chips:['💰 Price list','📅 Book appointment','👰 Bridal packages','🕐 Timings'],
+  bookStart:"Lovely! Let's book your appointment. 💇\n\nMay I know your name?",
+  cancel:"No problem at all 😊 Jab bhi ready ho, 'book' likh dijiye — appointment yahi se book ho jayega. Prices ya offers kabhi bhi puchh sakte hain.",
+  decline:"No problem at all 😊 Koi pressure nahi — prices, bridal packages ya timings kabhi bhi puchh sakte hain.",
+  field2Label:'service',field2Ask:"Which service would you like?",field2Chips:['Haircut','Facial','Hair Spa','Bridal Makeup'],
+  field2Reask:"Aur appointment ke liye — which service would you like?",
+  phoneAsk:"Please share your mobile number so we can confirm the appointment on WhatsApp. (Number nahi dena hai to 'skip' likh dijiye.)",
+  phoneSkip:"No problem — number share karna zaroori nahi hai 😊 Jab ready ho to 'book' likh dijiye, hum yahi se appointment book kar denge. Prices kabhi bhi puchh sakte hain.",
+  confirm:function(L){const d=new Date(Date.now()+864e5).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});return "✅ Appointment booked!\n\nName: "+L.name+"\nService: "+L.field2+"\nDate: "+d+", 4:00 PM\nVenue: Glow Studio Salon & Spa, Boring Road\n\nWe've sent the details to +91 "+L.phone+". Please reach 5 minutes early. See you soon! 💇\n\n(In a real deployment, this booking would now appear instantly in the salon's appointment calendar.)";},
+  flowTitle:'What happens after a customer messages you',
+  steps:[['Customer asks: “Facial kitne ka hai?”','The bot replies instantly with your exact price list and offers to book an appointment.'],['Appointment booked in chat','Name, service and phone collected conversationally. Customer gets a confirmation with date, time and address.'],['Booking saved to your calendar','Your front desk sees the new booking with full context — no missed calls, no double bookings.'],['Gentle reminders','“Hi Priya, your facial is tomorrow at 4 PM 😊” — reminders that cut no-shows sharply.'],['Rebooking nudges','Polite “time for your next haircut?” messages that bring customers back on schedule.']],
+  kb:{
+    prices:{k:['price','prices','rate','charge','kitna','kitni','kitne','cost','list'],a:"Here is our price list 💇\n\n• Haircut & styling: ₹499\n• Hair spa: ₹999\n• Signature facial: ₹1,499\n• Keratin treatment: ₹4,999\n• Bridal makeup: ₹11,999\n\nShall I book your appointment? 😊"},
+    bridal:{k:['bridal','dulhan','wedding','shaadi','makeup','mehndi'],a:"Our bridal packages 👰\n\n• Bridal makeup (HD): ₹11,999\n• Bridal + pre-bridal glow package: ₹19,999\n• Party makeup: ₹2,499\n\nBridal dates fill fast in wedding season — shall I book a free consultation?"},
+    timings:{k:['timing','time','open','close','kab','hours','baje'],a:"We are open every day 🕐\n\n• Monday–Sunday: 10:00 AM – 8:00 PM\n• Bridal bookings: by appointment\n\nShall I book your appointment?"},
+    offers:{k:['offer','discount','combo','package','deal'],a:"Current offers 🎁\n\n• Haircut + Hair Spa combo: ₹1,299 (save ₹199)\n• First visit: 20% off on facials\n• Bridal booking: free pre-bridal consultation\n\nShall I book your appointment?"},
+    location:{k:['where','location','address','kaha','salon kahan'],a:"We are at:\n📍 Glow Studio, Boring Road (near AN College)\n\nEasy parking available. Shall I book your appointment?"},
+    hair:{k:['hair','keratin','rebonding','smoothening','balayage','color','colour'],a:"Hair services 💇‍♀️\n\n• Haircut & styling: ₹499\n• Keratin: ₹4,999\n• Smoothening: ₹5,999\n• Global colour: ₹3,499\n\nShall I book your appointment?"},
+    facial:{k:['facial','cleanup','glow','skin'],a:"Skin services ✨\n\n• Cleanup: ₹799\n• Signature facial: ₹1,499\n• Hydra glow facial: ₹2,499\n\nShall I book your appointment?"}
+  },
+  special:function(m){
+    if(/bridal|dulhan|wedding|shaadi/.test(m))return NICHES.salon.kb.bridal.a;
+    return null;
+  },
+  isQ:/price|rate|kitna|kitni|kitne|kab|timing|offer|discount|bridal|hair|facial|address|kaha|package|combo/
+},
+gym:{
+  name:'FitZone Gym',avatar:'F',
+  greet:"Namaste! 🙏 Welcome to FitZone Gym.\n\nI'm the gym's AI assistant — I reply instantly, 24×7. Ask me about membership, timings or trainers, or book your free trial. 👇",
+  hello:"Hello! 👋 Welcome to FitZone Gym. I can help with membership prices, timings, personal training, or book your free trial. What would you like?",
+  thanks:"You're most welcome! 💪 Anything else — membership, timings, or shall I book your free trial?",
+  fallback:"Great question — let me connect you with our team for the exact details. 🏋️\n\nMeanwhile, I can instantly help with membership prices, timings, personal training, or book your free trial. What would you like?",
+  chips:['💰 Membership price','📅 Book free trial','🕐 Timings','🏋️ Personal training'],
+  bookStart:"Awesome! Your first trial workout is completely free. 🏋️\n\nMay I know your name?",
+  cancel:"No problem at all 😊 Jab bhi ready ho, 'trial book' likh dijiye — pehla workout bilkul free hai. Membership ya timings kabhi bhi puchh sakte hain.",
+  decline:"No problem at all 😊 Koi pressure nahi — membership prices, timings ya trainers kabhi bhi puchh sakte hain, aur trial hamesha free hai.",
+  field2Label:'goal',field2Ask:"What's your fitness goal?",field2Chips:['Weight Loss','Muscle Gain','General Fitness'],
+  field2Reask:"Aur trial ke liye — what's your fitness goal?",
+  phoneAsk:"Please share your mobile number so we can confirm your free trial on WhatsApp. (Number nahi dena hai to 'skip' likh dijiye.)",
+  phoneSkip:"No problem — number share karna zaroori nahi hai 😊 Trial free hai; jab ready ho to 'trial book' likh dijiye. Membership ya timings kabhi bhi puchh sakte hain.",
+  confirm:function(L){const d=new Date(Date.now()+864e5).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});return "✅ Free trial booked!\n\nName: "+L.name+"\nGoal: "+L.field2+"\nDate: "+d+", 7:00 AM\nVenue: FitZone Gym, Kankarbagh\n\nWe've sent the details to +91 "+L.phone+". Carry workout shoes and a towel. See you there! 💪\n\n(In a real deployment, this trial would now appear instantly in the gym's lead sheet.)";},
+  flowTitle:'What happens after a member messages you',
+  steps:[['Customer asks: “Membership kitne ki hai?”','The bot replies instantly with your exact plans and offers a free trial workout.'],['Trial booked in chat','Name, goal and phone collected conversationally. Customer gets a confirmation with date, time and address.'],['Lead saved to your sheet','Your team sees the new trial lead with full context — no manual entry, no lost enquiries.'],['Gentle follow-ups','“Hi Rahul, your trial is tomorrow at 7 AM 💪” — reminders that lift trial show-ups.'],['Renewal reminders','Polite “your membership renews next week” messages that protect your recurring revenue.']],
+  kb:{
+    membership:{k:['membership','price','fees','fee','charge','kitna','kitni','kitne','cost','monthly','yearly','plan'],a:"Our membership plans 🏋️\n\n• Monthly: ₹1,499/month\n• Quarterly: ₹3,999\n• Yearly: ₹12,999 (best value)\n• Personal training: ₹8,000/month extra\n\nYour first trial workout is free. Shall I book it? 💪"},
+    timings:{k:['timing','time','open','close','kab','hours','baje'],a:"We are open 🕐\n\n• Monday–Saturday: 5:00 AM – 10:00 PM\n• Sunday: 7:00 AM – 12:00 PM\n\nShall I book your free trial?"},
+    pt:{k:['personal training','personal trainer','trainer','pt','coach'],a:"Personal training 🏋️\n\n• ₹8,000/month with a certified coach\n• Custom workout + diet plan\n• Weekly progress tracking\n\nShall I book your free trial so you can meet the coach?"},
+    diet:{k:['diet','nutrition','khana','weight loss','fat','muscle'],a:"Every membership includes a basic diet chart 🥗 Personal training members get a fully customised diet plan with weekly reviews.\n\nShall I book your free trial?"},
+    location:{k:['where','location','address','kaha','gym kahan'],a:"We are at:\n📍 FitZone Gym, Kankarbagh (near Patrakar Nagar)\n\nShall I book your free trial so you can visit?"},
+    offers:{k:['offer','discount','deal','student'],a:"Current offers 🎁\n\n• Yearly plan: ₹12,999 (save ₹4,989)\n• Student discount: 15% off monthly\n• Couple plan: ₹2,499/month for two\n\nShall I book your free trial?"}
+  },
+  special:function(m){
+    if(/weight loss|fat loss|wajan|pet/.test(m))return "Weight loss ke liye humara program perfect hai 🔥\n\n• Membership: ₹1,499/month (yearly ₹12,999)\n• Diet chart included\n• Cardio + strength plan with trainer guidance\n\nShall I book your free trial workout?";
+    if(/muscle|gain|bodybuilding|bulk/.test(m))return "Muscle gain ke liye humara strength program best hai 💪\n\n• Membership: ₹1,499/month (yearly ₹12,999)\n• Personal training: ₹8,000/month with custom diet\n• Free weights up to 50 kg\n\nShall I book your free trial workout?";
+    return null;
+  },
+  isQ:/membership|price|fee|kitna|kitni|kitne|kab|timing|trainer|diet|offer|discount|address|kaha|weight|muscle|plan/
+}
 };
-let flow=null;
+let niche='coaching',flow=null;
+function N(){return NICHES[niche];}
 function addMsg(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;}
 function typing(cb){const t=document.createElement('div');t.className='typing';t.textContent='typing…';chatEl.appendChild(t);chatEl.scrollTop=chatEl.scrollHeight;setTimeout(()=>{t.remove();cb();},650+Math.random()*500);}
-function botSay(text,chips){typing(()=>{addMsg(text,'bot');setChips(chips||defaultChips);});}
-const defaultChips=['💰 Fees','📅 Book free demo class','🕐 Batch timings','🏆 Results'];
+function botSay(text,chips){typing(()=>{addMsg(text,'bot');setChips(chips||N().chips);});}
 function setChips(list){chipsEl.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>handle(c.replace(/^[^\w]+/,''));chipsEl.appendChild(b);});}
-function matchKB(msg){const m=msg.toLowerCase();let best=null,bestLen=0;for(const key in KB){for(const k of KB[key].k){if(m.includes(k)&&k.length>bestLen){best=KB[key].a;bestLen=k.length;}}}return best;}
-function classAnswer(m){
-  if(/dropper|repeater/.test(m))return "Yes, we run a dedicated dropper (repeaters') batch for JEE/NEET 🎯\n\n• Fee: ₹45,000/year (3 easy instalments)\n• Dropper batch: Morning 7–9 AM, separate from Class 11–12\n• 9 JEE Advanced + 11 NEET selections last year\n\nShall I book your free demo class in the dropper batch?";
-  if(/\b(jee|neet|iit|medical)\b/.test(m))return "For JEE/NEET, our foundation + crash course is the right pick 🎯\n\n• Fee: ₹45,000/year (3 easy instalments)\n• Weekend special batch: Sat–Sun 9 AM–1 PM\n• 9 JEE Advanced + 11 NEET selections last year\n\nShall I book your free demo class in the weekend batch?";
-  const cm=m.match(/class\s*(6|7|8|9|10|11|12)\b|\b(6|7|8|9|10|11|12)(th|vi)\b/);
-  const cn=cm?parseInt(cm[1]||cm[2]):null;
-  if(cn===9||cn===10)return "For Class "+cn+", our board-focused batch is best 📚\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹18,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n• 14 students scored 95%+ in Class 10 boards last year\n\nShall I book a free demo class for Class "+cn+"?";
-  if(cn===11||cn===12)return "For Class "+cn+" Science, we run dedicated PCM/PCB batches 🔬\n\n• Subjects: Physics, Chemistry, Maths, Biology\n• Fee: ₹32,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
-  if(cn===6||cn===7||cn===8)return "For Class "+cn+", our foundation batch builds strong basics 🌱\n\n• Subjects: Maths, Science, English, SST\n• Fee: ₹12,000/year (3 easy instalments)\n• Batches: 7–9 AM or 4–8 PM\n\nShall I book a free demo class for Class "+cn+"?";
-  return null;
+function matchKB(msg){const m=msg.toLowerCase();let best=null,bestLen=0;const kb=N().kb;for(const key in kb){for(const k of kb[key].k){if(m.includes(k)&&k.length>bestLen){best=kb[key].a;bestLen=k.length;}}}return best;}
+function answerFor(m,msg){const sp=N().special?N().special(m):null;if(sp)return sp;const ans=matchKB(msg);if(ans)return ans;return null;}
+function isQuestion(m){return m.includes('?')||N().isQ.test(m);}
+function setNiche(key){
+  if(!NICHES[key])return;
+  niche=key;flow=null;window._lead=undefined;
+  ['coaching','salon','gym'].forEach(function(k){const t=document.getElementById('tab-'+k);if(t)t.className='niche-tab'+(k===key?' active':'');});
+  const bn=document.getElementById('bizName');if(bn)bn.textContent=N().name;
+  const ba=document.getElementById('bizAvatar');if(ba)ba.textContent=N().avatar;
+  const ft=document.getElementById('flowTitle');if(ft)ft.textContent=N().flowTitle;
+  N().steps.forEach(function(s,i){const h=document.getElementById('step'+(i+1)+'h'),p=document.getElementById('step'+(i+1)+'p');if(h)h.textContent=s[0];if(p)p.textContent=s[1];});
+  chatEl.innerHTML='';
+  botSay(N().greet);
 }
-function answerFor(m,msg){const ca=classAnswer(m);if(ca)return ca;const ans=matchKB(msg);if(ans)return ans;return null;}
-function isQuestion(m){return m.includes('?')||/fee|kitna|kitni|kitne|kab|timing|batch|result|address|kaha|discount|scholarship|hostel|online|dropper|instalment|installment|kist|teacher|faculty|subject|course/.test(m);}
 function handle(raw){
   const msg=(raw||'').trim();if(!msg)return;
   addMsg(msg,'me');inputEl.value='';
-  const m=msg.toLowerCase();
+  const m=msg.toLowerCase();const cfg=N();
   if(flow==='name'){
-    if(/^(cancel|skip|nahi|no)\b/.test(m)){flow=null;botSay("No problem at all 😊 Jab bhi ready ho, 'demo book' likh dijiye — demo class bilkul free hai. Fees, timings ya results kabhi bhi puchh sakte hain.",defaultChips);return;}
-    if(isQuestion(m)){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+"Demo booking ke liye bas aapka naam chahiye — may I know your name?");return;}
-    flow='class';window._lead={name:msg};botSay("Nice to meet you, "+msg.split(' ')[0]+"! 😊 Which class are you in (or applying for)?",['Class 10','Class 12','JEE','NEET']);return;
+    if(/^(cancel|skip|nahi|no)\b/.test(m)){flow=null;botSay(cfg.cancel,cfg.chips);return;}
+    if(isQuestion(m)){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+"Booking ke liye bas aapka naam chahiye — may I know your name?");return;}
+    flow='field2';window._lead={name:msg};botSay("Nice to meet you, "+msg.split(' ')[0]+"! 😊 "+cfg.field2Ask,cfg.field2Chips);return;
   }
-  if(flow==='class'){
-    if(/^(cancel|skip|nahi|no)\b/.test(m)){flow=null;botSay("No problem at all 😊 Jab bhi ready ho, 'demo book' likh dijiye — demo class bilkul free hai. Fees, timings ya results kabhi bhi puchh sakte hain.",defaultChips);return;}
-    if(isQuestion(m)&&!/\b(jee|neet|iit|medical)\b/.test(m)&&!/class\s*(6|7|8|9|10|11|12)\b/.test(m)&&!/\b(6|7|8|9|10|11|12)(th|vi)\b/.test(m)){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+"Aur demo ke liye — which class are you in (or applying for)?",['Class 10','Class 12','JEE','NEET']);return;}
-    flow='phone';window._lead.class=msg;botSay("Great — "+msg+" it is. Please share your mobile number so we can confirm the demo class on WhatsApp. (Number nahi dena hai to 'skip' likh dijiye.)");return;
+  if(flow==='field2'){
+    if(/^(cancel|skip|nahi|no)\b/.test(m)){flow=null;botSay(cfg.cancel,cfg.chips);return;}
+    const looksAnswer=cfg.field2Chips.some(function(c){return m.includes(c.toLowerCase());})||(cfg.special&&cfg.special(m));
+    if(isQuestion(m)&&!looksAnswer){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+cfg.field2Reask,cfg.field2Chips);return;}
+    flow='phone';window._lead.field2=msg;botSay("Great — "+msg+" it is. "+cfg.phoneAsk);return;
   }
   if(flow==='phone'){
     const digits=msg.replace(/\D/g,'');
-    if(digits.length<10&&/skip|cancel|nahi|nahin|baad|later/.test(m)){flow=null;botSay("No problem — number share karna zaroori nahi hai 😊 Demo class free hai; jab ready ho to 'demo book' likh dijiye, hum yahi se book kar denge. Fees ya timings kabhi bhi puchh sakte hain.",defaultChips);return;}
-    if(digits.length<10&&isQuestion(m)){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+"Demo confirm karne ke liye mobile number chahiye — ya 'skip' likh dijiye, koi pressure nahi.");return;}
+    if(digits.length<10&&/skip|cancel|nahi|nahin|baad|later/.test(m)){flow=null;botSay(cfg.phoneSkip,cfg.chips);return;}
+    if(digits.length<10&&isQuestion(m)){const a=answerFor(m,msg);botSay((a?a+"\n\n":"")+"Booking confirm karne ke liye mobile number chahiye — ya 'skip' likh dijiye, koi pressure nahi.");return;}
     if(digits.length<10){botSay("That number looks incomplete — please share a 10-digit mobile number, or type 'skip'.");return;}
     flow=null;window._lead.phone=digits.slice(-10);
-    const d=new Date(Date.now()+864e5).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
-    botSay("✅ Demo class booked!\n\nName: "+window._lead.name+"\nClass: "+window._lead.class+"\nDate: "+d+", 5:00 PM\nVenue: BrightFuture Coaching, MG Road\n\nWe've sent the details to +91 "+window._lead.phone+". Please reach 10 minutes early. See you there! 🎓\n\n(In a real deployment, this lead would now appear instantly in the institute's lead sheet.)",defaultChips);return;
+    botSay(cfg.confirm(window._lead),cfg.chips);return;
   }
-  if(m.includes('online')){botSay(KB.online.a);return;}
-  if(m.includes('demo')||m.includes('book')||m.includes('trial')){flow='name';botSay("Wonderful! The first demo class is completely free. 🎓\n\nMay I know your name?");return;}
-  if(/^(yes|yeah|yep|haan|han|ha|ji|ok|okay|sure|bilkul|theek hai|thik hai|kar do|kardo|please|plz|zaroor|of course)\b/.test(m)){flow='name';botSay("Wonderful! The first demo class is completely free. 🎓\n\nMay I know your name?");return;}
-  if(/^(no|nahi|nahin|nope|not now|baad me|baad mein|later)\b/.test(m)){botSay("No problem at all 😊 Koi pressure nahi — fees, batch timings ya results kabhi bhi puchh sakte hain, aur demo class hamesha free hai.",defaultChips);return;}
-  if(/\b(hi|hello|namaste|hey)\b/.test(m)){botSay("Hello! 👋 Welcome to BrightFuture Coaching. I can help with fees, batch timings, results, or book your free demo class. What would you like to know?");return;}
-  if(m.includes('thank')){botSay("You're most welcome! 😊 Anything else — fees, timings, or shall I book your free demo class?");return;}
+  if(niche==='coaching'&&m.includes('online')){botSay(cfg.kb.online.a);return;}
+  if(m.includes('demo')||m.includes('book')||m.includes('trial')||m.includes('appointment')){flow='name';botSay(cfg.bookStart);return;}
+  if(/^(yes|yeah|yep|haan|han|ha|ji|ok|okay|sure|bilkul|theek hai|thik hai|kar do|kardo|please|plz|zaroor|of course)\b/.test(m)){flow='name';botSay(cfg.bookStart);return;}
+  if(/^(no|nahi|nahin|nope|not now|baad me|baad mein|later)\b/.test(m)){botSay(cfg.decline,cfg.chips);return;}
+  if(/\b(hi|hello|namaste|hey)\b/.test(m)){botSay(cfg.hello);return;}
+  if(m.includes('thank')){botSay(cfg.thanks);return;}
   const a=answerFor(m,msg);
   if(a){botSay(a);return;}
-  botSay("That's a great question — let me connect you with our counsellor for the exact details. 🙋\n\nMeanwhile, I can instantly help with fees, batch timings, results, or book your free demo class. What would you like?");
+  botSay(cfg.fallback);
 }
 document.getElementById('sendBtn').onclick=()=>handle(inputEl.value);
 inputEl.addEventListener('keydown',e=>{if(e.key==='Enter')handle(inputEl.value);});
-botSay("Namaste! 🙏 Welcome to BrightFuture Coaching.\n\nI'm the institute's AI assistant — I reply instantly, 24×7. Ask me about fees, batches or results, or book a free demo class. 👇");
+
+/* Creative motion: scroll reveal + stat count-up (guarded for non-browser test harnesses) */
+try{
+  if(typeof IntersectionObserver!=='undefined'){
+    const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('section .card, section .price-card, section .stat, .step, .faq details, h2, .sub').forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el);});
+    document.querySelectorAll('.stat b').forEach(function(el){
+      const txt=el.textContent;const num=parseFloat(txt.replace(/[^0-9.]/g,''));
+      if(!isNaN(num)&&num>0){const suf=txt.replace(/[0-9.,]/g,'');let start=null;
+        const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);el.textContent=(num%1? (num*p).toFixed(1):Math.round(num*p))+suf;if(p<1)requestAnimationFrame(stepFn);};
+        const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(stepFn);io2.unobserve(e.target);}});},{threshold:.4});
+        io2.observe(el);}
+    });
+  }
+}catch(e){}
+setNiche('coaching');
 </script>
 </body>
 </html>
