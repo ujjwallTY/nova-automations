@@ -31,7 +31,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(17,18,13,.95);backdrop-f
 .hero{padding:64px 0 40px;text-align:center}
 .eyebrow{display:inline-block;background:rgba(86,84,73,.10);color:var(--olive);border:1px solid rgba(86,84,73,.35);padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.4px}
 .hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.15;margin:18px auto 14px;max-width:780px}
-.hero h1 .hl{color:var(--accent)}
+
 .hero p.lead{color:var(--muted);max-width:640px;margin:0 auto 26px;font-size:1.06rem}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
@@ -108,7 +108,7 @@ body{overflow-x:hidden}
 .bolt.b2{right:6%;top:110px;font-size:28px;animation-delay:-1.3s}
 .bolt.b3{right:15%;top:30px;font-size:22px;animation-delay:-.6s}
 @keyframes flicker{0%,100%{opacity:.15}8%{opacity:1}16%{opacity:.3}24%{opacity:.95}40%{opacity:.2}55%{opacity:.8}70%{opacity:.25}}
-.hero h1 .hl{background:linear-gradient(90deg,#565449,#11120D,#8a7f5c,#565449);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 3.5s linear infinite}
+
 @keyframes shineText{to{background-position:200% 0}}
 .eyebrow{animation:floaty 4s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -158,7 +158,7 @@ body{overflow-x:hidden}
 .hero::before{background:radial-gradient(closest-side,rgba(86,84,73,.55),rgba(216,207,188,.14) 55%,transparent 72%)}
 .hero p.lead{color:#D8CFBC}
 .hero .eyebrow{background:rgba(216,207,188,.12);color:#D8CFBC;border-color:rgba(216,207,188,.4)}
-.hero h1 .hl{background:linear-gradient(90deg,#D8CFBC,#FFFBF4,#565449,#D8CFBC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
 .hero .btn-green{background:#FFFBF4;color:#11120D}
 .hero .btn-green:hover{background:#D8CFBC}
 .hero .btn-ghost{border-color:rgba(216,207,188,.5);color:#FFFBF4}
@@ -200,7 +200,7 @@ body{background:#11120D;color:#FFFBF4}
 .hero{background:linear-gradient(180deg,#0d0e0a,#14150f);border-radius:0;box-shadow:none;border-bottom:1px solid rgba(216,207,188,.14)}
 .hero::before{background:radial-gradient(closest-side,rgba(86,84,73,.4),transparent 72%)}
 .hero h1{letter-spacing:-.5px}
-.hero h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:#D8CFBC;animation:none}
+
 .hero p.lead{color:#c9c2ae}
 .eyebrow{animation:none}
 .hero .btn-green{background:#D8CFBC;color:#11120D;animation:none}
@@ -246,7 +246,7 @@ header{background:rgba(41,28,14,.95)!important;border-bottom:1px solid rgba(225,
 .hero{background:linear-gradient(180deg,#211609,#2b1e10);border-bottom:1px solid rgba(225,212,194,.14)}
 .hero::before{background:radial-gradient(closest-side,rgba(110,71,59,.45),transparent 72%)}
 .hero h1{color:#F4E6D2}
-.hero h1 .hl{color:#A78D78}
+
 .hero p.lead{color:#CDBFA9}
 .hero .eyebrow{background:rgba(225,212,194,.1);color:#E1D4C2;border-color:rgba(225,212,194,.35)}
 .hero .btn-green,.btn-green{background:#F4E6D2;color:#291C0E}
@@ -368,7 +368,7 @@ header{background:rgba(41,28,14,.92)!important}
 .hero{background:transparent;border-bottom:none;box-shadow:none;color:#291C0E}
 .hero::before{background:radial-gradient(closest-side,rgba(255,251,244,.65),transparent 72%)}
 .hero h1{color:#291C0E}
-.hero h1 .hl{color:#6E473B}
+
 .hero p.lead{color:#4a3423}
 .hero .eyebrow{background:#6E473B;color:#F4E6D2;border-color:#6E473B}
 .hero .btn-green{background:#291C0E;color:#F4E6D2}
@@ -405,7 +405,7 @@ footer a{color:#F4E6D2}
 
 /* ===== Page-length dissolve: gradient spans the whole page, sections sit in their zones ===== */
 body{background:linear-gradient(180deg,#F4E6D2 0%,#EFE0C9 10%,#E1D4C2 20%,#CFC3B2 32%,#BEB5A9 42%,#A78D78 54%,#8a6a58 66%,#6E473B 78%,#453022 90%,#291C0E 100%);background-attachment:scroll;background-repeat:no-repeat}
-.hero h1 .hl{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#6E473B!important;animation:none!important}
+
 .hero .btn-ghost{border-color:#6E473B;color:#291C0E;background:rgba(255,251,244,.35)}
 /* demo timeline gets its own dark glass panel so it reads on the taupe→brown melt */
 #demo .flow{background:rgba(41,28,14,.72);border:1px solid rgba(225,212,194,.3);border-radius:18px;padding:22px;backdrop-filter:blur(6px)}
@@ -423,9 +423,10 @@ body{background:linear-gradient(180deg,#F4E6D2 0%,#EFE0C9 10%,#E1D4C2 20%,#CFC3B
 #faq p{color:#E1D4C2}
 #how .sub,#how .sub b{color:#291C0E}
 
-.hero h1 .hl{background-image:none!important;-webkit-text-fill-color:#6E473B!important;color:#6E473B!important}
+
 #demo .step .when{color:#E1D4C2}
 footer .demo-note,footer small{color:#CDBFA9}
+.hero h1 .hl{color:#6E473B;background:none;-webkit-text-fill-color:#6E473B}
 </style>
 </head>
 <body>
@@ -443,7 +444,7 @@ footer .demo-note,footer small{color:#CDBFA9}
 
 <div class="wrap hero">
   <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS</span>
-  <h1>Your admissions desk, answering on WhatsApp <span class="hl">24×7</span> — even at 11 PM</h1>
+  <h1>Your admissions desk, answering on WhatsApp <span class="hl" style="color:#6E473B;-webkit-text-fill-color:#6E473B;background:none">24×7</span> — even at 11 PM</h1>
   <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
   <div class="hero-cta">
     <a class="btn btn-green" href="#demo">💬 Chat with the Demo Bot</a>
