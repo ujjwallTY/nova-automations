@@ -129,9 +129,33 @@ body{overflow-x:hidden}
 .logo-badge{animation:auraPulse2 3s ease-in-out infinite}
 @keyframes auraPulse2{0%,100%{box-shadow:0 0 0 rgba(216,207,188,0)}50%{box-shadow:0 0 16px rgba(216,207,188,.8)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Lively layer ===== */
+#scrollbarTop{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#565449,#D8CFBC);z-index:100}
+.float-card{position:absolute;background:#fff;border:1px solid rgba(17,18,13,.12);border-radius:14px;padding:10px 14px;font-size:.82rem;font-weight:600;color:#11120D;box-shadow:0 14px 30px rgba(17,18,13,.14);display:flex;gap:8px;align-items:center;animation:bob 5s ease-in-out infinite;z-index:2}
+.float-card small{display:block;color:#565449;font-weight:500;font-size:.72rem}
+.fc1{left:2%;top:190px}
+.fc2{right:2%;top:250px;animation-delay:-2.2s}
+.fc3{right:7%;top:120px;animation-delay:-3.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@media(max-width:900px){.float-card{display:none}}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(216,207,188,.35);padding:10px 0;margin-top:36px}
+.marquee-track{display:flex;gap:36px;white-space:nowrap;width:max-content;animation:scrollX 26s linear infinite;font-weight:700;color:#565449;font-size:.9rem;letter-spacing:.4px}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+.live-pill{display:inline-flex;gap:10px;align-items:center;background:#11120D;color:#FFFBF4;border-radius:999px;padding:9px 16px;font-size:.86rem;margin-top:18px;min-height:40px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#D8CFBC;animation:pulseDot 1.6s ease-in-out infinite;flex:none}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(216,207,188,.55)}50%{box-shadow:0 0 0 7px rgba(216,207,188,0)}}
+#liveText{transition:opacity .35s ease}
+.card{transform-style:preserve-3d}
+.btn-green{animation:ctaPulse 3s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(17,18,13,.18)}50%{box-shadow:0 0 0 8px rgba(17,18,13,0)}}
+.phone{position:relative}
+.stat{animation:floaty 6s ease-in-out infinite}
+.stat:nth-child(2){animation-delay:-1.5s}.stat:nth-child(3){animation-delay:-3s}.stat:nth-child(4){animation-delay:-4.5s}
 </style>
 </head>
 <body>
+<div id="scrollbarTop"></div>
 <div class="aura" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <header>
   <div class="wrap nav">
@@ -151,6 +175,10 @@ body{overflow-x:hidden}
     <a class="btn btn-green" href="#demo">💬 Chat with the Demo Bot</a>
     <a class="btn btn-ghost" href="#pricing">See Pilot Pricing</a>
   </div>
+  <div class="float-card fc1" aria-hidden="true">💬<span>“Class 10 fees?”<small>Answered in 8 seconds</small></span></div>
+  <div class="float-card fc2" aria-hidden="true">✅<span>Demo class booked<small>Tomorrow, 5:00 PM</small></span></div>
+  <div class="float-card fc3" aria-hidden="true">🌙<span>11:47 PM enquiry<small>Replied instantly</small></span></div>
+  <div><span class="live-pill"><span class="live-dot"></span><span id="liveText">“JEE ki fees kitni hai?” → answered in 8s</span></span></div>
   <div class="stats">
     <div class="stat"><b>&lt; 10 sec</b><span>first reply to every enquiry</span></div>
     <div class="stat"><b>24×7</b><span>answers fees, batches, timings</span></div>
@@ -159,6 +187,7 @@ body{overflow-x:hidden}
   </div>
 </div>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span></div></div>
 <section id="services" class="wrap">
   <h2>What your AI assistant does</h2>
   <p class="sub">One system for the four jobs that eat your front-desk time every single day.</p>
@@ -466,6 +495,22 @@ try{
       const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);el.textContent=(num%1?(num*p).toFixed(1):Math.round(num*p))+suf;if(p<1)requestAnimationFrame(stepFn);else el.textContent=txt;};
       const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(stepFn);io2.unobserve(e.target);}});},{threshold:.4});
       io2.observe(el);
+    });
+  }
+}catch(e){}
+
+try{
+  const bar=document.getElementById('scrollbarTop');
+  if(bar&&typeof addEventListener!=='undefined'){addEventListener('scroll',function(){const h=document.documentElement;const p=h.scrollTop/Math.max(h.scrollHeight-h.clientHeight,1);bar.style.width=(p*100)+'%';},{passive:true});}
+  const lt=document.getElementById('liveText');
+  if(lt&&typeof setInterval!=='undefined'){
+    const lines=['“JEE ki fees kitni hai?” → answered in 8s','“Facial kitne ka hai?” → appointment booked','“Membership price?” → free trial booked','“Batch timing?” → demo class confirmed','11:47 PM enquiry → replied instantly'];
+    let li=0;setInterval(function(){lt.style.opacity='0';setTimeout(function(){li=(li+1)%lines.length;lt.textContent=lines[li];lt.style.opacity='1';},360);},3400);
+  }
+  if(typeof matchMedia!=='undefined'&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.card,.price-card').forEach(function(c){
+      c.addEventListener('mousemove',function(e){const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-4px)';});
+      c.addEventListener('mouseleave',function(){c.style.transform='';});
     });
   }
 }catch(e){}
