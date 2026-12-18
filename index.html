@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.85);backdrop-f
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;min-width:150px}
 .stat b{display:block;font-size:1.35rem;color:var(--gold)}
 .stat span{font-size:.82rem;color:var(--muted)}
-section{padding:52px 0}
+section{padding:52px 0;scroll-margin-top:76px}
 h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center;margin-bottom:10px}
 .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -99,12 +99,12 @@ body{overflow-x:hidden}
 .orb3{width:300px;height:300px;background:#b8860b;bottom:-100px;left:30%;animation-delay:-11s;opacity:.35}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
 .hero{position:relative}
-.hero::before{content:'';position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(640px,90vw);height:300px;background:radial-gradient(closest-side,rgba(255,201,77,.22),rgba(255,201,77,.05) 55%,transparent 72%);filter:blur(6px);animation:auraPulse 3.2s ease-in-out infinite;pointer-events:none}
+.hero::before{content:'';position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(640px,90vw);height:300px;background:radial-gradient(closest-side,rgba(255,201,77,.38),rgba(255,160,40,.14) 55%,transparent 72%);filter:blur(6px);animation:auraPulse 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes auraPulse{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
-.bolt{position:absolute;color:#ffd94d;opacity:.85;filter:drop-shadow(0 0 6px rgba(255,217,77,.8));animation:flicker 2.6s linear infinite;pointer-events:none}
-.bolt.b1{left:6%;top:70px;font-size:26px}
-.bolt.b2{right:8%;top:120px;font-size:20px;animation-delay:-1.3s}
-.bolt.b3{right:16%;top:36px;font-size:16px;animation-delay:-.6s}
+.bolt{position:absolute;color:#ffd94d;opacity:.9;z-index:1;text-shadow:0 0 14px rgba(255,217,77,.9);filter:drop-shadow(0 0 6px rgba(255,217,77,.8));animation:flicker 2.6s linear infinite;pointer-events:none}
+.bolt.b1{left:5%;top:60px;font-size:34px}
+.bolt.b2{right:6%;top:110px;font-size:28px;animation-delay:-1.3s}
+.bolt.b3{right:15%;top:30px;font-size:22px;animation-delay:-.6s}
 @keyframes flicker{0%,100%{opacity:.15}8%{opacity:1}16%{opacity:.3}24%{opacity:.95}40%{opacity:.2}55%{opacity:.8}70%{opacity:.25}}
 .hero h1 .hl{background:linear-gradient(90deg,#25d366,#ffd94d,#25d366);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 3.5s linear infinite}
 @keyframes shineText{to{background-position:200% 0}}
@@ -142,7 +142,8 @@ body{overflow-x:hidden}
 </header>
 
 <div class="wrap hero">
-  <span class="eyebrow">FOR COACHING INSTITUTES & CLASSES</span>
+  <span class="bolt b1" aria-hidden="true">⚡</span><span class="bolt b2" aria-hidden="true">⚡</span><span class="bolt b3" aria-hidden="true">⚡</span>
+  <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS</span>
   <h1>Your admissions desk, answering on WhatsApp <span class="hl">24×7</span> — even at 11 PM</h1>
   <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
   <div class="hero-cta">
@@ -457,11 +458,13 @@ try{
     const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
     document.querySelectorAll('section .card, section .price-card, section .stat, .step, .faq details, h2, .sub').forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el);});
     document.querySelectorAll('.stat b').forEach(function(el){
-      const txt=el.textContent;const num=parseFloat(txt.replace(/[^0-9.]/g,''));
-      if(!isNaN(num)&&num>0){const suf=txt.replace(/[0-9.,]/g,'');let start=null;
-        const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);el.textContent=(num%1? (num*p).toFixed(1):Math.round(num*p))+suf;if(p<1)requestAnimationFrame(stepFn);};
-        const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(stepFn);io2.unobserve(e.target);}});},{threshold:.4});
-        io2.observe(el);}
+      const txt=el.textContent.trim();
+      const m=txt.match(/^(\d+(?:\.\d+)?)(\s*[a-zA-Z%]+)?$/);
+      if(!m)return;
+      const num=parseFloat(m[1]),suf=m[2]||'';let start=null;
+      const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);el.textContent=(num%1?(num*p).toFixed(1):Math.round(num*p))+suf;if(p<1)requestAnimationFrame(stepFn);else el.textContent=txt;};
+      const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(stepFn);io2.unobserve(e.target);}});},{threshold:.4});
+      io2.observe(el);
     });
   }
 }catch(e){}
