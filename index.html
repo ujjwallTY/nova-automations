@@ -360,6 +360,48 @@ footer{background:#291C0E}
 #pricing s,#pricing del,#pricing .was{color:#6E473B!important;opacity:.85}
 #pricing .price-card button{color:#291C0E!important;border-color:#A78D78!important;background:#E1D4C2!important}
 #pricing .price-card .btn-green{color:#F4E6D2!important}
+
+/* ===== Dissolving gradient background: every palette colour melts into the next ===== */
+body{background:linear-gradient(180deg,#F4E6D2 0%,#E1D4C2 18%,#BEB5A9 38%,#A78D78 58%,#6E473B 80%,#291C0E 100%);background-attachment:fixed;color:#291C0E}
+.aura{display:none}
+header{background:rgba(41,28,14,.92)!important}
+.hero{background:transparent;border-bottom:none;box-shadow:none;color:#291C0E}
+.hero::before{background:radial-gradient(closest-side,rgba(255,251,244,.65),transparent 72%)}
+.hero h1{color:#291C0E}
+.hero h1 .hl{color:#6E473B}
+.hero p.lead{color:#4a3423}
+.hero .eyebrow{background:#6E473B;color:#F4E6D2;border-color:#6E473B}
+.hero .btn-green{background:#291C0E;color:#F4E6D2}
+.hero .btn-green:hover{background:#6E473B}
+.hero .btn-ghost{border-color:#6E473B;color:#291C0E}
+.hero .stat{background:rgba(255,251,244,.6);border-color:rgba(110,71,59,.35);backdrop-filter:blur(6px)}
+.hero .stat b{color:#291C0E}.hero .stat span{color:#6E473B}
+section{background:transparent!important;border-bottom:none!important}
+#services,#how,#demo,#pricing,#faq{background:transparent!important}
+h2{color:#291C0E}
+#services .sub,#how .sub{color:#6E473B}
+.card{background:rgba(255,251,244,.62);border:1px solid rgba(110,71,59,.25);backdrop-filter:blur(8px)}
+.card h3{color:#291C0E}.card p{color:#6E473B}
+.card .ic{background:#E1D4C2;color:#6E473B}
+#how .card{background:rgba(244,230,210,.7)}
+#demo h2{color:#291C0E}
+#demo .sub{color:#3d2a1a}
+#demo .step h4{color:#291C0E}
+#demo .step p{color:#3d2a1a}
+#demo .step .when{color:#6E473B}
+#demo .dot{background:rgba(244,230,210,.85);border-color:#6E473B}
+#demo .demo-note{color:#3d2a1a}
+.niche-tab{background:rgba(244,230,210,.8);color:#291C0E;border-color:#6E473B}
+.niche-tab.active{background:#291C0E;border-color:#291C0E;color:#F4E6D2}
+#pricing h2{color:#F4E6D2}
+#pricing .sub{color:#E1D4C2}
+#pricing .price-card{background:rgba(244,230,210,.94)}
+#faq h2{color:#F4E6D2}
+#faq details{background:rgba(244,230,210,.12);border:1px solid rgba(225,212,194,.35);color:#F4E6D2;backdrop-filter:blur(6px)}
+#faq p{color:#E1D4C2}
+.cta-box{background:rgba(41,28,14,.55);border:1px solid rgba(225,212,194,.35);backdrop-filter:blur(8px)}
+footer{background:transparent;color:#E1D4C2}
+footer a{color:#F4E6D2}
 </style>
 </head>
 <body>
