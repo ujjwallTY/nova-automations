@@ -431,6 +431,54 @@ footer .demo-note,footer small{color:#CDBFA9}
 .hero::before{display:none!important}
 .hero h1 .hl{color:#5d3a2e!important;-webkit-text-fill-color:#5d3a2e!important}
 .hero h1 .hl{color:#291C0E!important;-webkit-text-fill-color:#291C0E!important}
+
+/* ===== Experience upgrade (19 Dec) ===== */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;text-align:left}
+.hero-grid h1{text-align:left}.hero-grid .lead{text-align:left;margin-left:0}
+.hero-grid .hero-cta{justify-content:flex-start}.hero-grid .stats{justify-content:flex-start}
+.hero-phone{background:#1d130b;border:1px solid #4a3423;border-radius:34px;padding:12px;box-shadow:0 30px 60px rgba(41,28,14,.35);max-width:360px;margin:0 auto;width:100%}
+.hp-screen{background:#efe4d0;border-radius:24px;overflow:hidden}
+.hp-head{background:#291C0E;color:#F4E6D2;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.hp-head .av{width:34px;height:34px;border-radius:50%;background:#A78D78;color:#291C0E;display:flex;align-items:center;justify-content:center;font-weight:800}
+.hp-head small{display:block;color:#BEB5A9;font-size:11px}
+.hp-chat{height:300px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:linear-gradient(180deg,#f7eedd,#efe4d0)}
+.hp-msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.45;opacity:0;transform:translateY(8px);transition:all .45s ease}
+.hp-msg.show{opacity:1;transform:none}
+.hp-msg.them{background:#fff;color:#291C0E;align-self:flex-start;border-bottom-left-radius:3px;box-shadow:0 1px 3px rgba(41,28,14,.12)}
+.hp-msg.me{background:#6E473B;color:#F4E6D2;align-self:flex-end;border-bottom-right-radius:3px}
+.hp-msg.sys{align-self:center;background:#291C0E;color:#E1D4C2;font-size:11px;padding:5px 10px;border-radius:99px}
+.hp-typing{align-self:flex-start;background:#fff;border-radius:12px;padding:8px 12px;display:none;gap:4px}
+.hp-typing i{width:6px;height:6px;border-radius:50%;background:#A78D78;animation:hpblink 1s infinite}
+.hp-typing i:nth-child(2){animation-delay:.15s}.hp-typing i:nth-child(3){animation-delay:.3s}
+@keyframes hpblink{0%,100%{opacity:.3}50%{opacity:1}}
+.hp-tabs{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.hp-tab{border:1px solid #A78D78;background:transparent;color:#5d3a2e;padding:6px 12px;border-radius:99px;font-size:12px;cursor:pointer;font-weight:600}
+.hp-tab.active{background:#291C0E;color:#F4E6D2;border-color:#291C0E}
+.hp-try{display:block;text-align:center;margin-top:10px;font-size:13px;color:#5d3a2e;font-weight:700;text-decoration:none}
+.night{background:#291C0E;color:#F4E6D2;border-radius:22px;padding:26px;margin:8px auto;max-width:1060px}
+.night h2{color:#F4E6D2}.night .sub{color:#BEB5A9}
+.toggle{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.toggle button{border:1px solid #A78D78;background:transparent;color:#E1D4C2;padding:9px 18px;border-radius:99px;cursor:pointer;font-weight:700}
+.toggle button.active{background:#F4E6D2;color:#291C0E}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tl-card{background:#3a2817;border:1px solid #5d3a2e;border-radius:14px;padding:16px;text-align:left}
+.tl-card h4{margin:0 0 8px;color:#E1D4C2}.tl-card p{color:#CFC3B2;font-size:14px;line-height:1.55;margin:6px 0}
+.tl-time{color:#A78D78;font-weight:800;font-size:12px;letter-spacing:.06em}
+.calc{background:rgba(255,251,244,.75);border:1px solid #BEB5A9;border-radius:22px;padding:26px;max-width:1060px;margin:8px auto;backdrop-filter:blur(6px)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.calc label{display:block;font-size:14px;font-weight:700;color:#291C0E;margin:14px 0 6px}
+.calc input[type=range]{width:100%;accent-color:#6E473B}
+.calc .val{color:#6E473B;font-weight:800}
+.calc-out{background:#291C0E;color:#F4E6D2;border-radius:16px;padding:20px;text-align:center}
+.calc-out .big{font-size:34px;font-weight:900;color:#E1D4C2}
+.calc-out p{color:#BEB5A9;font-size:13px;line-height:1.5}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bento .card{grid-column:span 2}
+.bento .card.wide{grid-column:span 2}
+.bento .card.hero-card{grid-column:span 4;background:#291C0E;color:#F4E6D2}
+.bento .card.hero-card p{color:#CFC3B2}
+@media(max-width:900px){.hero-grid,.calc-grid,.timeline{grid-template-columns:1fr}.bento .card{grid-column:span 4}}
+
 </style>
 </head>
 <body>
@@ -446,7 +494,10 @@ footer .demo-note,footer small{color:#CDBFA9}
   </div>
 </header>
 
+
 <div class="wrap hero">
+ <div class="hero-grid">
+  <div>
   <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS</span>
   <h1>Your admissions desk, answering on WhatsApp <span class="hl" style="color:#291C0E;-webkit-text-fill-color:#291C0E;background:none;text-decoration:underline;text-decoration-color:#A78D78;text-decoration-thickness:3px;text-underline-offset:6px">24×7</span> — even at 11 PM</h1>
   <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
@@ -454,9 +505,6 @@ footer .demo-note,footer small{color:#CDBFA9}
     <a class="btn btn-green" href="#demo">💬 Chat with the Demo Bot</a>
     <a class="btn btn-ghost" href="#pricing">See Pilot Pricing</a>
   </div>
-  <div class="float-card fc1" aria-hidden="true">💬<span>“Class 10 fees?”<small>Answered in 8 seconds</small></span></div>
-  <div class="float-card fc2" aria-hidden="true">✅<span>Demo class booked<small>Tomorrow, 5:00 PM</small></span></div>
-  <div class="float-card fc3" aria-hidden="true">🌙<span>11:47 PM enquiry<small>Replied instantly</small></span></div>
   <div><span class="live-pill"><span class="live-dot"></span><span id="liveText">“JEE ki fees kitni hai?” → answered in 8s</span></span></div>
   <div class="stats">
     <div class="stat"><b>&lt; 10 sec</b><span>first reply to every enquiry</span></div>
@@ -464,14 +512,42 @@ footer .demo-note,footer small{color:#CDBFA9}
     <div class="stat"><b>Day 1·3·7</b><span>automatic lead follow-ups</span></div>
     <div class="stat"><b>7 days</b><span>from signup to live bot</span></div>
   </div>
+  </div>
+  <div>
+    <div class="hero-phone" aria-label="Live preview of the Nova assistant answering enquiries">
+      <div class="hp-screen">
+        <div class="hp-head"><div class="av" id="hpAv">B</div><div><b id="hpName">BrightFuture Coaching</b><small>online · replies instantly</small></div></div>
+        <div class="hp-chat" id="hpChat"><div class="hp-typing" id="hpTyping"><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="hp-tabs">
+      <button type="button" class="hp-tab active" data-hp="coaching" onclick="hpSet('coaching')">🎓 Institute</button>
+      <button type="button" class="hp-tab" data-hp="salon" onclick="hpSet('salon')">💇 Salon</button>
+      <button type="button" class="hp-tab" data-hp="gym" onclick="hpSet('gym')">🏋️ Gym</button>
+    </div>
+    <a class="hp-try" href="#demo">This is a preview — tap to chat with it yourself ↓</a>
+  </div>
+ </div>
 </div>
+
+<section class="wrap">
+ <div class="night">
+  <h2>11:47 PM. One enquiry. Two endings.</h2>
+  <p class="sub">Tap a side — this is the exact moment Nova exists for.</p>
+  <div class="toggle">
+    <button type="button" id="tgWithout" onclick="nightSet(false)">Without Nova</button>
+    <button type="button" id="tgWith" class="active" onclick="nightSet(true)">With Nova</button>
+  </div>
+  <div class="timeline" id="nightTl"></div>
+ </div>
+</section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span></div></div>
 <section id="services" class="wrap">
   <h2>What your AI assistant does</h2>
   <p class="sub">One system for the jobs that eat your front-desk time every single day.</p>
-  <div class="grid">
-    <div class="card"><div class="ic">💬</div><h3>Instant Enquiry Replies</h3><p>Answers fees, batch timings, subjects, results and location on WhatsApp & your website — in English, Hindi or Hinglish — within seconds, day or night.</p></div>
+  <div class="bento">
+    <div class="card hero-card"><div class="ic">💬</div><h3>Instant Enquiry Replies — in under 10 seconds, at 3 PM or 3 AM</h3><p>Answers fees, batch timings, subjects, results and location on WhatsApp & your website — in English, Hindi or Hinglish — within seconds, day or night.</p></div>
     <div class="card"><div class="ic">📅</div><h3>Demo Class Booking</h3><p>Collects the student’s name, class and phone number inside the chat and confirms a free demo class — no phone tag, no missed leads.</p></div>
     <div class="card"><div class="ic">🔁</div><h3>Automatic Follow-ups</h3><p>Every lead gets friendly follow-up messages on Day 1, 3 and 7 until they book or say no. Your counsellors only talk to warm, interested students.</p></div>
     <div class="card"><div class="ic">🧾</div><h3>Fee Reminders</h3><p>Polite automatic fee-due reminders to parents before the due date, with a payment link — fewer awkward calls, better collections.</p></div>
@@ -527,6 +603,33 @@ footer .demo-note,footer small{color:#CDBFA9}
       </div>
     </div>
   </div>
+</section>
+
+
+<section class="wrap" id="calculator">
+ <div class="calc">
+  <h2>What are missed enquiries costing you?</h2>
+  <p class="sub">Move the sliders — most businesses are surprised by the number.</p>
+  <div class="calc-grid">
+   <div>
+    <label>Enquiries per day <span class="val" id="cEqV">10</span></label>
+    <input type="range" id="cEq" min="2" max="60" value="10" oninput="calcRun()">
+    <label>Share that arrive after hours / when you're busy <span class="val" id="cAhV">40%</span></label>
+    <input type="range" id="cAh" min="10" max="80" value="40" oninput="calcRun()">
+    <label>Average value of one customer (₹) <span class="val" id="cAvV">₹18,000</span></label>
+    <input type="range" id="cAv" min="500" max="60000" step="500" value="18000" oninput="calcRun()">
+    <label>Of those, how many never get a same-night reply <span class="val" id="cMsV">50%</span></label>
+    <input type="range" id="cMs" min="10" max="90" value="50" oninput="calcRun()">
+   </div>
+   <div class="calc-out">
+    <p>Revenue quietly walking away every month</p>
+    <div class="big" id="cOut">₹1,08,000</div>
+    <p id="cNote">≈ 6 customers a month who enquired, waited, and joined someone else.</p>
+    <p>Nova's founding care plan is <b style="color:#E1D4C2">₹1,599/month</b> for institutes — saving even one customer covers it many times over.</p>
+    <a class="btn btn-green" href="#demo" style="background:#D8CFBC;color:#11120D">See how Nova answers them</a>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="pricing" class="wrap">
@@ -795,6 +898,56 @@ try{
 }catch(e){}
 setNiche('coaching');
 </script>
+
+<script>
+/* Hero autoplay preview */
+var HP = {
+ coaching:{name:'BrightFuture Coaching',av:'B',msgs:[['them','Namaste 🙏 Class 11 JEE ki fees kitni hai?'],['me','Namaste! JEE/NEET batch ki fees ₹45,000/year hai, instalments bhi available hain. Kya main aapke liye ek free demo class book kar doon?'],['them','Haan, kal book kar do'],['me','Done ✅ Kal 5 PM demo class booked. Confirmation bhej diya hai — kal milte hain!'],['sys','Lead saved · follow-up scheduled']]},
+ salon:{name:'Glow Studio Salon & Spa',av:'G',msgs:[['them','Hi, facial kitne ka hai?'],['me','Hello! Signature facial ₹1,499, cleanup ₹799, hydra glow ₹2,499. Kal 4 PM ka slot available hai — book kar doon?'],['them','Signature facial book karo'],['me','Booked ✅ Kal 4 PM, signature facial. Ek din pehle reminder bhej dungi!'],['sys','Appointment saved · reminder set']]},
+ gym:{name:'FitZone Gym',av:'F',msgs:[['them','Membership kitne ki hai?'],['me','Monthly ₹1,499, quarterly ₹3,999, yearly ₹12,999. Pehle ek free trial le lo — kal subah 7 baje?'],['them','Haan trial book karo'],['me','Trial booked ✅ Kal 7 AM. Trainer aapka wait karega — aaram se aana!'],['sys','Trial saved · renewal engine armed']]}
+};
+var hpTimer=null;
+function hpSet(k){
+  document.querySelectorAll('.hp-tab').forEach(function(b){b.classList.toggle('active',b.dataset.hp===k)});
+  var d=HP[k]; document.getElementById('hpName').textContent=d.name; document.getElementById('hpAv').textContent=d.av;
+  var chat=document.getElementById('hpChat'); chat.querySelectorAll('.hp-msg').forEach(function(m){m.remove()});
+  var typing=document.getElementById('hpTyping'); var i=0;
+  clearTimeout(hpTimer);
+  function step(){
+    if(i>=d.msgs.length){ hpTimer=setTimeout(function(){hpSet(k)}, 5200); return; }
+    var who=d.msgs[i][0], text=d.msgs[i][1];
+    if(who==='me'){ typing.style.display='flex'; hpTimer=setTimeout(function(){ typing.style.display='none'; add(); }, 900); }
+    else add();
+    function add(){ var el=document.createElement('div'); el.className='hp-msg '+who; el.textContent=text; chat.insertBefore(el, typing); requestAnimationFrame(function(){el.classList.add('show')}); i++; hpTimer=setTimeout(step, who==='sys'?1600:1900); }
+  }
+  hpTimer=setTimeout(step, 500);
+}
+hpSet('coaching');
+/* Night toggle */
+var NIGHT = {
+ without:[['11:47 PM','A parent messages: “Class 10 ki fees kitni hai?”'],['11:47 PM – 9:00 AM','No reply. You are asleep; your counsellor starts at 9.'],['12:05 AM','The parent messages two more institutes. One replies instantly.'],['Next morning','Your reply goes out at 9:12 AM — to a student who already booked a demo elsewhere.'],['Result','One enquiry, zero chance. This repeats every night.']],
+ with:[['11:47 PM','A parent messages: “Class 10 ki fees kitni hai?”'],['11:47 PM · 8 seconds','Nova replies with your exact fee structure and offers a free demo class.'],['11:49 PM','Demo booked in chat — name, class, phone collected. Confirmation sent.'],['Next morning','Your counsellor opens the lead sheet: a warm demo, already confirmed.'],['Result','The enquiry became a booking while you slept.']]
+};
+function nightSet(withNova){
+  document.getElementById('tgWith').classList.toggle('active', withNova);
+  document.getElementById('tgWithout').classList.toggle('active', !withNova);
+  var rows = withNova? NIGHT.with : NIGHT.without;
+  document.getElementById('nightTl').innerHTML = rows.map(function(r){return '<div class="tl-card"><span class="tl-time">'+r[0]+'</span><p>'+r[1]+'</p></div>'}).join('');
+}
+nightSet(true);
+/* Calculator */
+function inr(n){ return '₹'+Math.round(n).toLocaleString('en-IN'); }
+function calcRun(){
+  var eq=+document.getElementById('cEq').value, ah=+document.getElementById('cAh').value, av=+document.getElementById('cAv').value, ms=+document.getElementById('cMs').value;
+  document.getElementById('cEqV').textContent=eq; document.getElementById('cAhV').textContent=ah+'%';
+  document.getElementById('cAvV').textContent=inr(av); document.getElementById('cMsV').textContent=ms+'%';
+  var lost = eq*30*(ah/100)*(ms/100)*0.5; /* half of unanswered would have converted with instant reply+follow-up */
+  document.getElementById('cOut').textContent = inr(lost*av);
+  document.getElementById('cNote').textContent = '≈ '+Math.max(1,Math.round(lost))+' customers a month who enquired, waited, and joined someone else. (Assumes half of unanswered after-hours enquiries would convert with an instant reply and follow-up.)';
+}
+calcRun();
+</script>
+
 </body>
 </html>
 
