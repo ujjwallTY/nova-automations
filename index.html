@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nova Automations — AI WhatsApp Assistant for Institutes, Salons & Gyms</title>
-<meta name="description" content="Nova Automations builds AI WhatsApp assistants for coaching institutes, salons and gyms: instant enquiry replies, bookings, reminders and lead follow-ups — 24×7.">
+<title>Nova Automations — AI WhatsApp Assistant for Institutes, Salons, Gyms & Creators</title>
+<meta name="description" content="Nova Automations builds AI WhatsApp assistants for coaching institutes, salons, gyms and course creators: instant enquiry replies, bookings, reminders and lead follow-ups — 24×7.">
 <style>
 :root{
   --bg:#FFFBF4; --bg2:#F4EFE3; --card:#FFFFFF; --card2:#EFE9DA;
@@ -537,12 +537,50 @@ body{background:#EFE0C9!important}
 #pricing .complete-note{margin-top:auto}
 #pricing .complete-outcome{margin-top:16px;background:rgba(110,71,59,.08);border:1px solid #E1D4C2;border-radius:14px;padding:14px 16px;font-size:.88rem;color:#6E473B;line-height:1.6;text-align:left}
 #pricing .complete-outcome b{color:#291C0E}
+
+/* ===== iOS-like lively motion + creator niche (20 Dec) ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.18,.36,1)}
+.btn,.niche-tab,.hp-tab,.chip,.toggle button,.send{transition:transform .45s var(--spring),box-shadow .35s ease,background .25s ease,border-color .25s ease,color .25s ease}
+.btn:active,.niche-tab:active,.hp-tab:active,.chip:active,.toggle button:active,.send:active{transform:scale(.95)}
+.btn:hover{transform:translateY(-2px) scale(1.015)}
+.niche-tab:hover,.hp-tab:hover{transform:translateY(-2px) scale(1.03)}
+.chip:hover{transform:translateY(-1px) scale(1.04)}
+.niche-tab.active{transform:scale(1.04)}
+.card,.price-card,.stat,.tl-card,.faq details{transition:transform .55s var(--spring-soft),box-shadow .4s ease,border-color .3s ease}
+.card:hover,.price-card:hover{box-shadow:0 22px 44px rgba(41,28,14,.24),inset 0 1px 0 rgba(255,251,244,.5)}
+header{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.hero h1 .hl{background:linear-gradient(100deg,#291C0E 25%,#86604c 42%,#5d3a2e 55%,#291C0E 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-decoration:underline;text-decoration-color:#A78D78;text-decoration-thickness:3px;text-underline-offset:6px;animation:hlSheen 5.5s ease-in-out infinite}
+@keyframes hlSheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+#cursorGlow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle,rgba(225,212,194,.28) 0%,rgba(167,141,120,.13) 42%,rgba(167,141,120,0) 70%)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.chat.chat-in{animation:chatIn .55s var(--spring-soft)}
+@keyframes chatIn{from{opacity:0;transform:translateX(18px) scale(.99)}to{opacity:1;transform:none}}
+.bubble{animation:bubblePop .5s var(--spring) both}
+.bubble.bot{transform-origin:bottom left}
+.bubble.me{transform-origin:bottom right}
+@keyframes bubblePop{0%{opacity:0;transform:translateY(10px) scale(.9)}60%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{opacity:1;transform:none}}
+.typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#BEB5A9;animation:typeBounce 1.1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typeBounce{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+.hp-msg{transition:opacity .5s ease,transform .55s var(--spring)}
+.hp-msg{transform:translateY(10px) scale(.94)}
+.hp-msg.show{transform:none}
+.hp-typing i{animation:typeBounce 1.1s ease-in-out infinite}
+h2.reveal,.sub.reveal{transition:opacity .8s ease,transform .8s var(--spring-soft),filter .8s ease}
+h2.reveal{opacity:0;transform:translateY(20px) scale(.985);filter:blur(7px)}
+.sub.reveal{opacity:0;transform:translateY(14px);filter:blur(4px)}
+h2.reveal.in,.sub.reveal.in{opacity:1;transform:none;filter:blur(0)}
+.creator-founding{max-width:860px;margin:22px auto 0;background:rgba(244,230,210,.1);border:1px solid rgba(225,212,194,.4);border-radius:16px;padding:16px 18px;color:#F4E6D2;font-size:.92rem;line-height:1.6;text-align:left;backdrop-filter:blur(6px)}
+.creator-founding a{color:#E1D4C2;font-weight:700;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){#cursorGlow{display:none}.hero h1 .hl{animation:none}.bubble,.chat.chat-in{animation:none}.typing i,.hp-typing i{animation:none}h2.reveal,.sub.reveal{opacity:1;transform:none;filter:none;transition:none}.btn,.niche-tab,.hp-tab,.chip,.card,.price-card{transition:none}}
 </style>
 </head>
 <body>
 <div id="scrollbarTop"></div>
 <div class="bg-live" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
 <div class="aura" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <header>
   <div class="wrap nav">
@@ -558,9 +596,9 @@ body{background:#EFE0C9!important}
 <div class="wrap hero">
  <div class="hero-grid">
   <div>
-  <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS</span>
-  <h1>Your admissions desk, answering on WhatsApp <span class="hl" style="color:#291C0E;-webkit-text-fill-color:#291C0E;background:none;text-decoration:underline;text-decoration-color:#A78D78;text-decoration-thickness:3px;text-underline-offset:6px">24×7</span> — even at 11 PM</h1>
-  <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments and trials, and follows up every lead automatically — for coaching institutes, salons and gyms.</p>
+  <span class="eyebrow">FOR INSTITUTES · SALONS · GYMS · CREATORS</span>
+  <h1>Your admissions desk, answering on WhatsApp <span class="hl">24×7</span> — even at 11 PM</h1>
+  <p class="lead">Most enquiries come after hours — and by the time you reply next morning, the customer has gone somewhere else. Nova Automations builds an AI assistant on your WhatsApp that answers price and timing questions instantly, books demo classes, appointments, trials and masterclass seats, and follows up every lead automatically — for coaching institutes, salons, gyms and creators who sell courses.</p>
   <div class="hero-cta">
     <a class="btn btn-green" href="#demo">💬 Chat with the Demo Bot</a>
     <a class="btn btn-ghost" href="#pricing">See Pilot Pricing</a>
@@ -568,7 +606,7 @@ body{background:#EFE0C9!important}
   <div><span class="live-pill"><span class="live-dot"></span><span id="liveText">“JEE ki fees kitni hai?” → answered in 8s</span></span></div>
   <div class="stats">
     <div class="stat"><b>&lt; 10 sec</b><span>first reply to every enquiry</span></div>
-    <div class="stat"><b>24×7</b><span>answers fees, batches, timings</span></div>
+    <div class="stat"><b>24×7</b><span>answers fees, prices, timings</span></div>
     <div class="stat"><b>Day 1·3·7</b><span>automatic lead follow-ups</span></div>
     <div class="stat"><b>7 days</b><span>from signup to live bot</span></div>
   </div>
@@ -584,6 +622,7 @@ body{background:#EFE0C9!important}
       <button type="button" class="hp-tab active" data-hp="coaching" onclick="hpSet('coaching')">🎓 Institute</button>
       <button type="button" class="hp-tab" data-hp="salon" onclick="hpSet('salon')">💇 Salon</button>
       <button type="button" class="hp-tab" data-hp="gym" onclick="hpSet('gym')">🏋️ Gym</button>
+      <button type="button" class="hp-tab" data-hp="creator" onclick="hpSet('creator')">🎬 Creator</button>
     </div>
     <a class="hp-try" href="#demo">This is a preview — tap to chat with it yourself ↓</a>
   </div>
@@ -602,17 +641,17 @@ body{background:#EFE0C9!important}
  </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>CREATORS &amp; COACHES</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span><span>COACHING INSTITUTES</span><span>✦</span><span>SALONS &amp; SPAS</span><span>✦</span><span>GYMS &amp; FITNESS</span><span>✦</span><span>CREATORS &amp; COACHES</span><span>✦</span><span>24×7 REPLIES</span><span>✦</span><span>INSTANT BOOKINGS</span><span>✦</span><span>ZERO MISSED LEADS</span><span>✦</span></div></div>
 <section id="services" class="wrap">
   <h2>What your AI assistant does</h2>
   <p class="sub">One system for the jobs that eat your front-desk time every single day.</p>
   <div class="bento">
-    <div class="card hero-card"><div class="ic">💬</div><h3>Instant Enquiry Replies — in under 10 seconds, at 3 PM or 3 AM</h3><p>Answers fees, batch timings, subjects, results and location on WhatsApp & your website — in English, Hindi or Hinglish — within seconds, day or night.</p></div>
-    <div class="card"><div class="ic">📅</div><h3>Demo Class Booking</h3><p>Collects the student’s name, class and phone number inside the chat and confirms a free demo class — no phone tag, no missed leads.</p></div>
+    <div class="card hero-card"><div class="ic">💬</div><h3>Instant Enquiry Replies — in under 10 seconds, at 3 PM or 3 AM</h3><p>Answers fees, course prices, batch timings, results and location on WhatsApp & your website — in English, Hindi or Hinglish — within seconds, day or night. Creators: the same assistant answers course DMs and sends your payment link.</p></div>
+    <div class="card"><div class="ic">📅</div><h3>Bookings Inside Chat</h3><p>Collects name, class/goal and phone number inside the chat and confirms a free demo class, appointment, trial or masterclass seat — no phone tag, no missed leads.</p></div>
     <div class="card"><div class="ic">🔁</div><h3>Automatic Follow-ups</h3><p>Every lead gets friendly follow-up messages on Day 1, 3 and 7 until they book or say no. Your counsellors only talk to warm, interested students.</p></div>
     <div class="card"><div class="ic">🧾</div><h3>Fee Reminders</h3><p>Polite automatic fee-due reminders to parents before the due date, with a payment link — fewer awkward calls, better collections.</p></div>
-    <div class="card"><div class="ic">📊</div><h3>Lead Sheet, Updated Live</h3><p>Every enquiry lands in a clean Google Sheet with name, class, phone and interest level — so nothing is ever lost in a chat thread again.</p></div>
-    <div class="card"><div class="ic">🙋</div><h3>Human Handover</h3><p>When a parent asks something tricky, the bot politely hands over to your team with the full conversation — you stay in control.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Lead Sheet, Updated Live</h3><p>Every enquiry lands in a clean Google Sheet with name, class or course interest, phone and intent — so nothing is ever lost in a chat thread or DM again.</p></div>
+    <div class="card"><div class="ic">🙋</div><h3>Human Handover</h3><p>When a customer asks something tricky, the bot politely hands over to you or your team with the full conversation — you stay in control.</p></div>
   </div>
 </section>
 
@@ -635,6 +674,7 @@ body{background:#EFE0C9!important}
     <button type="button" class="niche-tab active" id="tab-coaching" onclick="setNiche('coaching')">🎓 Coaching Institute</button>
     <button type="button" class="niche-tab" id="tab-salon" onclick="setNiche('salon')">💇 Salon &amp; Spa</button>
     <button type="button" class="niche-tab" id="tab-gym" onclick="setNiche('gym')">🏋️ Gym &amp; Fitness</button>
+    <button type="button" class="niche-tab" id="tab-creator" onclick="setNiche('creator')">🎬 Creators &amp; Coaches</button>
   </div>
   <div class="demo-grid">
     <div>
@@ -735,6 +775,7 @@ body{background:#EFE0C9!important}
       <div class="complete-note"><b>Best for:</b> institutes that want admissions <i>and</i> retention handled end-to-end.<br><b>Talk-first:</b> we scope Complete Automation on a call before any payment — you approve the exact scope first.</div>
     </div>
   </div>
+  <div class="creator-founding"><b>🎬 Creators &amp; coaches — founding pilot:</b> ₹2,999 setup (₹1,499 advance + ₹1,500 on go-live) + ₹1,999/month locked for the first 5 creators (standard ₹4,999 + ₹2,999 after). Same 7-day setup and first-50-enquiries guarantee — your assistant answers course DMs, books free masterclass seats and sends payment links while you create. <a href="https://wa.me/919871579084?text=Namaste%20%F0%9F%99%8F%20Main%20ek%20creator%20hoon%20aur%20course%20bechta%20hoon.%20Mujhe%20AI%20assistant%20ka%20free%2015-minute%20personal%20walkthrough%20chahiye." target="_blank" rel="noopener">Book a creator walkthrough →</a></div>
   <p class="sub" style="margin-top:18px;font-size:.86rem">WhatsApp message charges by Meta are billed at actuals (utility messages ≈ ₹0.12 each in India) — typically ₹300–₹1,500/month for a single institute. No hidden fees.</p>
 </section>
 
@@ -745,6 +786,7 @@ body{background:#EFE0C9!important}
   <details><summary>Do I need a new phone number?</summary><p>No — it works with the WhatsApp Business API on a number you choose. We set everything up for you, including Meta verification guidance.</p></details>
   <details><summary>What if it answers something wrong?</summary><p>The bot only answers from information you approve (fees, batches, timings, policies). Anything outside that list is politely handed to your team instead of guessed.</p></details>
   <details><summary>How long does setup take?</summary><p>7 days from our first call: day 1–2 we collect your details, day 3–5 we build and train, day 6 you test it, day 7 it goes live.</p></details>
+  <details><summary>I sell courses on Instagram — does this work for DMs?</summary><p>Yes. Your assistant runs on WhatsApp, where course buyers usually complete payment — and Instagram DMs can be connected too, so a follower who asks “course price?” gets the price, the launch offer and a free masterclass seat instantly, with the lead captured in your sheet either way. You keep creating; the assistant handles the repetitive questions and sends the payment link when they’re ready.</p></details>
   <details><summary>Can I stop anytime?</summary><p>Yes. The care plan is monthly with no lock-in. The setup is yours — your data and lead sheet remain your property.</p></details>
 </section>
 
@@ -758,7 +800,7 @@ body{background:#EFE0C9!important}
 </section>
 
 <footer>
-  <div class="wrap">Nova Automations · AI assistants for coaching institutes · Built in India 🇮🇳<br>Demo bot above uses sample data for illustration.</div>
+  <div class="wrap">Nova Automations · AI assistants for institutes, salons, gyms &amp; creators · Built in India 🇮🇳<br>Demo bot above uses sample data for illustration.</div>
 </footer>
 
 <script>
@@ -868,12 +910,44 @@ gym:{
     return null;
   },
   isQ:/membership|price|fee|kitna|kitni|kitne|kab|timing|trainer|diet|offer|discount|address|kaha|weight|muscle|plan/
+},
+creator:{
+  name:'CreatorCoach Academy',avatar:'C',
+  greet:"Hi! 👋 Welcome to CreatorCoach Academy.\n\nI'm the creator's AI assistant — I reply instantly, 24×7, even when the creator is busy shooting. Ask me the course price, what's included, or book your free masterclass seat. 👇",
+  hello:"Hello! 👋 Welcome to CreatorCoach Academy. I can share the course price and launch offer, what's included, the next batch date — or book your free masterclass seat. What would you like?",
+  thanks:"You're most welcome! 😊 Anything else — price, course details, or shall I book your free masterclass seat?",
+  fallback:"Great question — let me connect you with the creator's team for the exact details. 🙋\n\nMeanwhile, I can instantly help with the course price, what's included, batch dates, or book your free masterclass seat. What would you like?",
+  chips:['💰 Course price','🎬 Free masterclass','📅 Next batch','🎓 Certificate'],
+  bookStart:"Perfect! The masterclass is completely free — live teaching, no sales pressure. 🎬\n\nMay I know your name?",
+  cancel:"No problem at all 😊 Jab bhi ready ho, 'masterclass' likh dijiye — seat bilkul free hai. Course price ya details kabhi bhi puchh sakte hain.",
+  decline:"No problem at all 😊 Koi pressure nahi — course price, batch date ya certificate kabhi bhi puchh sakte hain, aur masterclass hamesha free hai.",
+  field2Label:'goal/topic',field2Ask:"Aap kis goal ya topic ke liye course join karna chahte hain?",field2Chips:['Content Creation','Video Editing','Digital Marketing','Speaking Skills'],
+  field2Reask:"Aur masterclass seat ke liye — aap kis goal ya topic ke liye course join karna chahte hain?",
+  phoneAsk:"Please share your mobile number so we can send the masterclass joining link on WhatsApp. (Number nahi dena hai to 'skip' likh dijiye.)",
+  phoneSkip:"No problem — number share karna zaroori nahi hai 😊 Jab ready ho to 'masterclass' likh dijiye, seat yahi se book ho jayegi. Course price kabhi bhi puchh sakte hain.",
+  confirm:function(L){const d=new Date(Date.now()+864e5).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});return "✅ Free masterclass seat booked!\n\nName: "+L.name+"\nGoal/Topic: "+L.field2+"\nDate: "+d+", 7:00 PM (live)\n\nWe've sent the joining link to +91 "+L.phone+". Ek ghanta pehle reminder bhi aa jayega. See you live! 🎬\n\n(In a real deployment, this lead would now appear instantly in the creator's lead sheet — with the payment link ready to send after the masterclass.)";},
+  flowTitle:'What happens after a follower messages you',
+  steps:[['A follower DMs at midnight: “Course price?”','The assistant replies instantly with the launch price and what\'s included — no sale lost while you sleep or shoot.'],['Free masterclass booked in chat','Name, goal and phone collected conversationally. Seat confirmed for tomorrow 7 PM with a joining link.'],['Lead saved to your sheet','You see every interested follower with their goal and phone — your launch-day audience, organised.'],['Gentle follow-ups','“Kal 7 PM masterclass hai, seat confirm hai na?” — reminders that fill your live session.'],['Payment-link nudges','After the masterclass, warm leads get the payment link and a launch-offer reminder — sales while you create.']],
+  kb:{
+    price:{k:['price','kitna','kitni','kitne','fees','fee','cost','charge','paisa','rate'],a:"Course ki price 🎬\n\n• Regular price: ₹4,999\n• Launch offer: ₹2,999 (limited seats)\n• Payment: UPI / card payment link yahi chat me mil jayega\n\nPehle free masterclass attend karke dekh lo — kal 7 PM. Seat book kar dun? 😊"},
+    included:{k:['kya milega','included','include','lessons','syllabus','course me','topics','modules','seekhne'],a:"Course me kya-kya milega 📚\n\n• 40 video lessons (lifetime access)\n• Weekly live doubt sessions\n• Certificate of completion\n• Private community of creators\n• Bonus: content calendar template\n\nFree masterclass me pura roadmap samjha dunga — seat book kar dun?"},
+    batch:{k:['batch','next batch','kab start','start date','kab hai','date','kab se'],a:"Next batch jald start ho raha hai 📅\n\n• Free masterclass: kal 7:00 PM (live)\n• Course batch: masterclass ke baad enrolment khulta hai, launch price ₹2,999 sirf pehle batch ke liye\n\nMasterclass seat book kar dun taaki aap first batch miss na karein?"},
+    payment:{k:['payment','pay','upi','link','installment','instalment','emi','card','kaise kharidu','buy'],a:"Payment bahut easy hai 💳\n\n• Launch price: ₹2,999 (regular ₹4,999)\n• UPI ya card — secure payment link yahi chat me bhej dunga\n• Payment ke turant baad course access mil jayega\n\nPehle free masterclass attend karna chahenge, ya seedha payment link bhej dun?"},
+    certificate:{k:['certificate','certification','proof'],a:"Haan, course complete karne par certificate milta hai 🎓\n\n• Verified digital certificate\n• LinkedIn par share kar sakte hain\n\nFree masterclass me certificate aur course structure dono samjha dunga — seat book kar dun?"},
+    live:{k:['live','doubt','community','support','mentor','class hogi'],a:"Course ke saath live support bhi hai 🙋\n\n• Weekly live doubt sessions creator ke saath\n• Private community — sawal kabhi bhi\n• 40 recorded lessons apni speed par\n\nKal 7 PM ki free masterclass live hogi — seat book kar dun?"}
+  },
+  special:function(m){
+    if(/reel|instagram|followers|grow|growth|views/.test(m))return "Growth ke liye hi ye course bana hai 🚀\n\n• Content system: kya post karein, kab karein\n• 40 lessons + weekly live doubt sessions\n• Launch price ₹2,999 (regular ₹4,999)\n\nKal 7 PM ki free masterclass me pura growth roadmap milega — seat book kar dun?";
+    if(/editing|video edit|premiere|capcut/.test(m))return "Editing track course ka hissa hai 🎬\n\n• Phone + desktop editing workflows\n• 40 lessons me dedicated editing modules\n• Launch price ₹2,999 (regular ₹4,999)\n\nFree masterclass me live editing demo bhi hoga — seat book kar dun?";
+    return null;
+  },
+  isQ:/price|kitna|kitni|kitne|fees|kab|batch|certificate|payment|link|lessons|syllabus|included|live|doubt|community|offer|discount|masterclass/
 }
 };
 let niche='coaching',flow=null;
 function N(){return NICHES[niche];}
 function addMsg(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;}
-function typing(cb){const t=document.createElement('div');t.className='typing';t.textContent='typing…';chatEl.appendChild(t);chatEl.scrollTop=chatEl.scrollHeight;setTimeout(()=>{t.remove();cb();},650+Math.random()*500);}
+function typing(cb){const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chatEl.appendChild(t);chatEl.scrollTop=chatEl.scrollHeight;setTimeout(()=>{t.remove();cb();},650+Math.random()*500);}
 function botSay(text,chips){typing(()=>{addMsg(text,'bot');setChips(chips||N().chips);});}
 function setChips(list){chipsEl.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>handle(c.replace(/^[^\w]+/,''));chipsEl.appendChild(b);});}
 function matchKB(msg){const m=msg.toLowerCase();let best=null,bestLen=0;const kb=N().kb;for(const key in kb){for(const k of kb[key].k){if(m.includes(k)&&k.length>bestLen){best=kb[key].a;bestLen=k.length;}}}return best;}
@@ -882,12 +956,13 @@ function isQuestion(m){return m.includes('?')||N().isQ.test(m);}
 function setNiche(key){
   if(!NICHES[key])return;
   niche=key;flow=null;window._lead=undefined;
-  ['coaching','salon','gym'].forEach(function(k){const t=document.getElementById('tab-'+k);if(t)t.className='niche-tab'+(k===key?' active':'');});
+  ['coaching','salon','gym','creator'].forEach(function(k){const t=document.getElementById('tab-'+k);if(t)t.className='niche-tab'+(k===key?' active':'');});
   const bn=document.getElementById('bizName');if(bn)bn.textContent=N().name;
   const ba=document.getElementById('bizAvatar');if(ba)ba.textContent=N().avatar;
   const ft=document.getElementById('flowTitle');if(ft)ft.textContent=N().flowTitle;
   N().steps.forEach(function(s,i){const h=document.getElementById('step'+(i+1)+'h'),p=document.getElementById('step'+(i+1)+'p');if(h)h.textContent=s[0];if(p)p.textContent=s[1];});
   chatEl.innerHTML='';
+  if(chatEl.classList&&chatEl.classList.add){chatEl.classList.remove('chat-in');void chatEl.offsetWidth;chatEl.classList.add('chat-in');}
   botSay(N().greet);
 }
 function handle(raw){
@@ -914,7 +989,7 @@ function handle(raw){
     botSay(cfg.confirm(window._lead),cfg.chips);return;
   }
   if(niche==='coaching'&&m.includes('online')){botSay(cfg.kb.online.a);return;}
-  if(m.includes('demo')||m.includes('book')||m.includes('trial')||m.includes('appointment')){flow='name';botSay(cfg.bookStart);return;}
+  if(m.includes('demo')||m.includes('book')||m.includes('trial')||m.includes('appointment')||m.includes('masterclass')){flow='name';botSay(cfg.bookStart);return;}
   if(/^(yes|yeah|yep|haan|han|ha|ji|ok|okay|sure|bilkul|theek hai|thik hai|kar do|kardo|please|plz|zaroor|of course)\b/.test(m)){flow='name';botSay(cfg.bookStart);return;}
   if(/^(no|nahi|nahin|nope|not now|baad me|baad mein|later)\b/.test(m)){botSay(cfg.decline,cfg.chips);return;}
   if(/\b(hi|hello|namaste|hey)\b/.test(m)){botSay(cfg.hello);return;}
@@ -936,7 +1011,7 @@ try{
       const m=txt.match(/^(\d+(?:\.\d+)?)(\s*[a-zA-Z%]+)?$/);
       if(!m)return;
       const num=parseFloat(m[1]),suf=m[2]||'';let start=null;
-      const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);el.textContent=(num%1?(num*p).toFixed(1):Math.round(num*p))+suf;if(p<1)requestAnimationFrame(stepFn);else el.textContent=txt;};
+      const stepFn=function(ts){if(!start)start=ts;const p=Math.min((ts-start)/1200,1);const e=1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);el.textContent=(num%1?(num*e).toFixed(1):Math.round(num*e))+suf;if(p<1)requestAnimationFrame(stepFn);else el.textContent=txt;};
       const io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(stepFn);io2.unobserve(e.target);}});},{threshold:.4});
       io2.observe(el);
     });
@@ -948,13 +1023,13 @@ try{
   if(bar&&typeof addEventListener!=='undefined'){addEventListener('scroll',function(){const h=document.documentElement;const p=h.scrollTop/Math.max(h.scrollHeight-h.clientHeight,1);bar.style.width=(p*100)+'%';},{passive:true});}
   const lt=document.getElementById('liveText');
   if(lt&&lt.style&&typeof setInterval!=='undefined'){
-    const lines=['“JEE ki fees kitni hai?” → answered in 8s','“Facial kitne ka hai?” → appointment booked','“Membership price?” → free trial booked','“Batch timing?” → demo class confirmed','11:47 PM enquiry → replied instantly'];
+    const lines=['“JEE ki fees kitni hai?” → answered in 8s','“Facial kitne ka hai?” → appointment booked','“Membership price?” → free trial booked','“Batch timing?” → demo class confirmed','“Course price?” DM → masterclass booked','11:47 PM enquiry → replied instantly'];
     let li=0;setInterval(function(){lt.style.opacity='0';setTimeout(function(){li=(li+1)%lines.length;lt.textContent=lines[li];lt.style.opacity='1';},360);},3400);
   }
   if(typeof matchMedia!=='undefined'&&matchMedia('(hover:hover)').matches){
     document.querySelectorAll('.card,.price-card').forEach(function(c){
-      c.addEventListener('mousemove',function(e){const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-4px)';});
-      c.addEventListener('mouseleave',function(){c.style.transform='';});
+      c.addEventListener('mousemove',function(e){const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='transform .12s ease-out,box-shadow .35s ease';c.style.transform='perspective(750px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-4px) scale(1.01)';});
+      c.addEventListener('mouseleave',function(){c.style.transition='transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease';c.style.transform='';});
     });
   }
 }catch(e){}
@@ -966,7 +1041,8 @@ setNiche('coaching');
 var HP = {
  coaching:{name:'BrightFuture Coaching',av:'B',msgs:[['them','Namaste 🙏 Class 11 JEE ki fees kitni hai?'],['me','Namaste! JEE/NEET batch ki fees ₹45,000/year hai, instalments bhi available hain. Kya main aapke liye ek free demo class book kar doon?'],['them','Haan, kal book kar do'],['me','Done ✅ Kal 5 PM demo class booked. Confirmation bhej diya hai — kal milte hain!'],['sys','Lead saved · follow-up scheduled']]},
  salon:{name:'Glow Studio Salon & Spa',av:'G',msgs:[['them','Hi, facial kitne ka hai?'],['me','Hello! Signature facial ₹1,499, cleanup ₹799, hydra glow ₹2,499. Kal 4 PM ka slot available hai — book kar doon?'],['them','Signature facial book karo'],['me','Booked ✅ Kal 4 PM, signature facial. Ek din pehle reminder bhej dungi!'],['sys','Appointment saved · reminder set']]},
- gym:{name:'FitZone Gym',av:'F',msgs:[['them','Membership kitne ki hai?'],['me','Monthly ₹1,499, quarterly ₹3,999, yearly ₹12,999. Pehle ek free trial le lo — kal subah 7 baje?'],['them','Haan trial book karo'],['me','Trial booked ✅ Kal 7 AM. Trainer aapka wait karega — aaram se aana!'],['sys','Trial saved · renewal engine armed']]}
+ gym:{name:'FitZone Gym',av:'F',msgs:[['them','Membership kitne ki hai?'],['me','Monthly ₹1,499, quarterly ₹3,999, yearly ₹12,999. Pehle ek free trial le lo — kal subah 7 baje?'],['them','Haan trial book karo'],['me','Trial booked ✅ Kal 7 AM. Trainer aapka wait karega — aaram se aana!'],['sys','Trial saved · renewal engine armed']]},
+ creator:{name:'CreatorCoach Academy',av:'C',msgs:[['them','Hi! Course ki price kya hai?'],['me','Hi! Course ₹4,999 hai — launch offer me ₹2,999. Pehle kal 7 PM ki free masterclass join karo, seat book kar dun?'],['them','Haan, seat book karo'],['me','Done ✅ Seat booked! Joining link bhej diya hai — kal 7 PM milte hain 🎬'],['sys','Lead saved · payment link ready']]}
 };
 var hpTimer=null;
 function hpSet(k){
@@ -1029,6 +1105,26 @@ calcRun();
 })();
 </script>
 
+
+<script>
+/* iOS-feel layer: magnetic buttons + cursor glow (desktop, motion-safe) */
+(function(){
+  try{
+    var fine = typeof matchMedia!=='undefined' && matchMedia('(pointer:fine)').matches;
+    var reduced = typeof matchMedia!=='undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(!fine || reduced) return;
+    var glow=document.getElementById('cursorGlow');
+    var gx=innerWidth/2, gy=innerHeight/3, tx=gx, ty=gy, raf=null;
+    function loop(){ gx+=(tx-gx)*.08; gy+=(ty-gy)*.08; if(glow) glow.style.transform='translate('+gx+'px,'+gy+'px)'; if(Math.abs(tx-gx)>.5||Math.abs(ty-gy)>.5){ raf=requestAnimationFrame(loop);} else raf=null; }
+    document.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; if(glow) glow.style.opacity='1'; if(!raf) raf=requestAnimationFrame(loop); },{passive:true});
+    document.addEventListener('mouseleave',function(){ if(glow) glow.style.opacity='0'; });
+    document.querySelectorAll('.btn-green,.btn-ghost').forEach(function(b){
+      b.addEventListener('mousemove',function(e){ var r=b.getBoundingClientRect(); var x=(e.clientX-r.left-r.width/2)/r.width, y=(e.clientY-r.top-r.height/2)/r.height; b.style.transform='translate('+(x*7)+'px,'+(y*5-2)+'px) scale(1.02)'; });
+      b.addEventListener('mouseleave',function(){ b.style.transform=''; });
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
 
